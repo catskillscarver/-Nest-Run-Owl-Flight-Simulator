@@ -2,7 +2,9 @@
   "id": "./",
   "name": "Nest Run: Owl Flight Simulator",
   "short_name": "Nest Run",
-  "description": "Survive a 90-second night hunt through the Catskills—catch forest and aerial prey in the dark, watch out for lethal bobcat ambushes, and evade crow packs and diving hawks to make it home to your three owlets by morning.",
+  "description": "Take flight as a barred owl in a 90-second night-to-dawn hunt through the Catskills. Swoop low for forest prey, chase songbirds and moths across a hand-painted sky, and dodge leaping bobcats, foxes, crows, and diving hawks to reach your three owlets by morning.",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",
@@ -18,13 +20,13 @@
   ],
   "icons": [
     {
-      "src": "owl-icon.png",
+      "src": "Owl-icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "owl-icon.png",
+      "src": "Owl-icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
