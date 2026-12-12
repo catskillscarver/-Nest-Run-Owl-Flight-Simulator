@@ -641,7 +641,7 @@
       font-size: 15.5px;
     }
 
-    /* Android-style Boot / Loading Splash Screen */
+    /* Clean Loading Screen (No Icon) */
     #bootSplash {
       position: fixed;
       inset: 0;
@@ -650,59 +650,50 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 28px;
       background: radial-gradient(circle at 50% 44%, #263120 0%, #141c13 58%, #0c110c 100%);
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      transition: opacity 0.42s ease;
     }
 
     #bootSplash.fade-out {
       opacity: 0;
-      transform: scale(1.03);
       pointer-events: none;
     }
 
-    .splash-art-wrap {
-      width: min(56vmin, 290px);
-      height: min(56vmin, 290px);
-      border-radius: 24%;
-      overflow: hidden;
-      border: 3px solid rgba(246, 213, 92, 0.55);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58), 0 0 42px rgba(234, 179, 8, 0.22);
-      background: #1a2118;
-      transform: scale(0.56);
-      opacity: 0.78;
-      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.5s ease,
-                  border-radius 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    .splash-title {
+      font-size: clamp(30px, 6vw, 44px);
+      font-weight: 700;
+      color: #facc15;
+      letter-spacing: 0.03em;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.72), 0 0 24px rgba(250, 204, 21, 0.18);
+      margin-bottom: 4px;
+      text-align: center;
     }
 
-    #bootSplash.expanded .splash-art-wrap {
-      transform: scale(1);
-      opacity: 1;
-      border-radius: 18%;
-    }
-
-    .splash-art-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .splash-subtitle {
+      font-size: clamp(13px, 2.4vw, 16px);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #e8d8b0;
+      opacity: 0.9;
+      margin-bottom: 26px;
+      text-align: center;
     }
 
     .splash-loader {
-      width: min(74vw, 290px);
-      margin-top: 22px;
+      width: min(82vw, 340px);
       text-align: center;
     }
 
     .splash-bar-track {
       width: 100%;
-      height: 8px;
+      height: 10px;
       border-radius: 999px;
       background: rgba(255, 248, 232, 0.14);
-      border: 1px solid rgba(246, 213, 92, 0.35);
+      border: 1.5px solid rgba(246, 213, 92, 0.42);
       overflow: hidden;
-      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
     }
 
     .splash-bar-fill {
@@ -710,33 +701,228 @@
       height: 100%;
       border-radius: 999px;
       background: linear-gradient(90deg, #d9822b 0%, #facc15 65%, #fef08a 100%);
-      box-shadow: 0 0 10px rgba(250, 204, 21, 0.45);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.45);
       transition: width 0.18s ease-out;
     }
 
     .splash-status {
-      margin-top: 10px;
+      margin-top: 12px;
       font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      letter-spacing: 0.05em;
       color: #f6e4b5;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Menu Buttons & Sub-panels */
+    .menu-btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 4px;
+    }
+
+    .menu-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .secondary-btn {
+      appearance: none;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.8px solid #5c4330;
+      background: linear-gradient(180deg, rgba(255, 250, 240, 0.9) 0%, rgba(233, 218, 191, 0.94) 100%);
+      color: #3a2618;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(36, 22, 12, 0.15), inset 0 1px 0 rgba(255, 253, 248, 0.8);
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .secondary-btn:hover {
+      background: linear-gradient(180deg, #fffdf8 0%, #efe1c6 100%);
+      border-color: #3a2618;
+    }
+
+    .secondary-btn:active {
+      transform: translateY(1px);
+    }
+
+    .secondary-btn.danger-btn {
+      color: #8c2223;
+      border-color: rgba(158, 42, 43, 0.55);
+    }
+
+    .menu-panel {
+      text-align: left;
+    }
+
+    .menu-panel.hidden {
+      display: none;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid rgba(74, 53, 37, 0.22);
+    }
+
+    .panel-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #2c2016;
+    }
+
+    .guide-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .guide-item {
+      background: rgba(255, 250, 240, 0.68);
+      border: 1px solid rgba(107, 78, 53, 0.3);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #3d2b1f;
+    }
+
+    .guide-item strong {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #7c3f18;
+      margin-bottom: 2px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 250, 240, 0.68);
+      border: 1px solid rgba(107, 78, 53, 0.3);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+    }
+
+    .setting-meta {
+      min-width: 0;
+    }
+
+    .setting-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #2c2016;
+    }
+
+    .setting-sub {
+      font-size: 12px;
+      color: #6b533e;
+      margin-top: 1px;
+    }
+
+    .setting-action {
+      appearance: none;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1.5px solid #5c4330;
+      background: linear-gradient(180deg, #faf2e3 0%, #e4d1b0 100%);
+      color: #2c2016;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .setting-action.is-on {
+      background: linear-gradient(180deg, #606c38 0%, #485229 100%);
+      border-color: #333b1d;
+      color: #fdf6e7;
+    }
+
+    .flight-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .stepper-btn {
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1.5px solid #5c4330;
+      background: linear-gradient(180deg, #faf2e3 0%, #e4d1b0 100%);
+      color: #2c2016;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stepper-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .stepper-val {
+      min-width: 24px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #2c2016;
+    }
+
+    .pause-stats-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 auto 14px auto;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(127, 79, 36, 0.12);
+      border: 1px solid rgba(107, 78, 53, 0.34);
+      color: #4a3525;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    #pauseOverlay {
+      z-index: 25;
     }
 
   </style>
 </head>
 <body>
-  <!-- Android-style Boot / Loading Splash Screen -->
+  <!-- Loading Screen -->
   <div id="bootSplash" role="status" aria-live="polite">
-    <div class="splash-art-wrap">
-      <img id="splashImg" src="owl-icon-big.jpg" alt="Nest Run: Owl Flight Simulator" />
-    </div>
+    <div class="splash-title">Nest Run</div>
+    <div class="splash-subtitle">Owl Flight Simulator</div>
     <div class="splash-loader">
       <div class="splash-bar-track">
         <div class="splash-bar-fill" id="splashBarFill"></div>
       </div>
-      <div class="splash-status" id="splashStatus">Loading Catskills... 0%</div>
+      <div class="splash-status" id="splashStatus">Loading Nest Run: Owl Flight Simulator... 0%</div>
     </div>
   </div>
 
@@ -786,6 +972,11 @@
     </div>
 
     <div class="hud-controls">
+      <button class="hud-icon-btn" id="pauseBtn" type="button" aria-label="Pause and Menu" title="Pause / Menu" style="display: none;">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/>
+        </svg>
+      </button>
       <button class="hud-icon-btn" id="musicBtn" type="button" aria-label="Mute music" title="Toggle Sound">
         <svg id="iconVolumeOn" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
@@ -797,17 +988,130 @@
     </div>
   </div>
 
-  <!-- Start & Game Over Overlay -->
+  <!-- Main Menu & Game Over Overlay -->
   <div class="overlay" id="menuOverlay">
     <div class="card">
-      <div class="card-icon-wrap" id="cardIconWrap" style="display: none;">
-        <img id="cardIconImg" alt="Nest Run: Owl Flight Simulator" />
+      <!-- Primary Menu View -->
+      <div id="menuMainView">
+        <div class="card-icon-wrap" id="cardIconWrap" style="display: none;">
+          <img id="cardIconImg" alt="Nest Run: Owl Flight Simulator" />
+        </div>
+        <div class="card-crest" id="menuCrest">Owl Flight Simulator</div>
+        <h1 id="menuTitle">Nest Run</h1>
+        <p id="menuSubtitle">Survive a 90-second night hunt through the Catskills—catch forest and aerial prey in the dark, watch out for lethal bobcat ambushes, and evade crow packs and diving hawks to make it home to your three owlets by morning.</p>
+        <div class="best-record-pill" id="bestRecordPill"></div>
+        <div class="menu-btn-stack">
+          <button class="primary-btn" id="startBtn" type="button">Play</button>
+          <button class="secondary-btn" id="gameOverMenuBtn" type="button" style="display: none;">Main Menu</button>
+          <div class="menu-btn-row">
+            <button class="secondary-btn" id="howToPlayBtn" type="button">How to Play</button>
+            <button class="secondary-btn" id="settingsBtn" type="button">Settings</button>
+          </div>
+        </div>
       </div>
-      <div class="card-crest" id="menuCrest">Owl Flight Simulator</div>
-      <h1 id="menuTitle">Nest Run</h1>
-      <p id="menuSubtitle">Survive a 90-second night hunt through the Catskills—catch forest and aerial prey in the dark, watch out for lethal bobcat ambushes, and evade crow packs and diving hawks to make it home to your three owlets by morning.</p>
-      <div class="best-record-pill" id="bestRecordPill"></div>
-      <button class="primary-btn" id="startBtn" type="button">Play</button>
+
+      <!-- How to Play Sub-panel -->
+      <div id="menuGuideView" class="menu-panel hidden">
+        <div class="panel-header">
+          <h2>How to Play</h2>
+        </div>
+        <div class="guide-list">
+          <div class="guide-item">
+            <strong>Controls</strong>
+            Touch &amp; drag up or down anywhere on screen, use <b>W / S</b> or <b>Arrow Keys</b>, or fly with a game controller. Press <b>Pause</b> (or <b>Esc / P / Options</b>) anytime.
+          </div>
+          <div class="guide-item">
+            <strong>Hunt for Stamina</strong>
+            Your stamina drains as you fly. Catch forest prey (mice, chipmunks, snakes, squirrels) and sky prey (moths, dragonflies, songbirds) to keep flying until dawn.
+          </div>
+          <div class="guide-item">
+            <strong>Survive Predators</strong>
+            Bobcats are instant-kill ambushes—stay high when they prowl below. Dodge fishers, foxes, swiping raccoons, crow packs, and diving hawks. Skimming close earns a <b>+4 Close Dodge</b> bonus.
+          </div>
+        </div>
+        <button class="primary-btn" id="guideBackBtn" type="button">Back</button>
+      </div>
+
+      <!-- Settings Sub-panel -->
+      <div id="menuSettingsView" class="menu-panel hidden">
+        <div class="panel-header">
+          <h2>Settings</h2>
+        </div>
+        <div class="setting-row">
+          <div class="setting-meta">
+            <div class="setting-label">Sound &amp; Music</div>
+            <div class="setting-sub">Ambient calls, effects &amp; soundtrack</div>
+          </div>
+          <button class="setting-action is-on" id="settingSoundBtn" type="button">On</button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-meta">
+            <div class="setting-label">Starting Flight</div>
+            <div class="setting-sub" id="settingFlightDesc">Flight 1 • Midnight Patrol</div>
+          </div>
+          <div class="flight-stepper">
+            <button class="stepper-btn" id="flightPrevBtn" type="button" aria-label="Previous flight">−</button>
+            <span class="stepper-val" id="flightSelectVal">1</span>
+            <button class="stepper-btn" id="flightNextBtn" type="button" aria-label="Next flight">+</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-meta">
+            <div class="setting-label">Fullscreen Mode</div>
+            <div class="setting-sub">Immersive landscape view</div>
+          </div>
+          <button class="setting-action" id="settingFullscreenBtn" type="button">Enter</button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-meta">
+            <div class="setting-label">Saved Records</div>
+            <div class="setting-sub">Clear best flight &amp; catches</div>
+          </div>
+          <button class="setting-action" id="resetRecordsBtn" type="button">Reset</button>
+        </div>
+        <button class="primary-btn" id="settingsBackBtn" type="button" style="margin-top: 6px;">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-Game Pause Menu Overlay -->
+  <div class="overlay hidden" id="pauseOverlay">
+    <div class="card">
+      <div id="pauseMainView">
+        <div class="card-crest" id="pauseCrest">Flight 1 • Paused</div>
+        <h1>Paused</h1>
+        <div class="pause-stats-pill" id="pauseStatsPill">Stamina: 65 • To Nest: 1:26</div>
+        <div class="menu-btn-stack">
+          <button class="primary-btn" id="resumeBtn" type="button">Resume Flight</button>
+          <div class="menu-btn-row">
+            <button class="secondary-btn" id="pauseRestartBtn" type="button">Restart</button>
+            <button class="secondary-btn" id="pauseSoundBtn" type="button">Sound: On</button>
+          </div>
+          <button class="secondary-btn" id="pauseGuideBtn" type="button">How to Play</button>
+          <button class="secondary-btn danger-btn" id="pauseMainMenuBtn" type="button">Main Menu</button>
+        </div>
+      </div>
+
+      <div id="pauseGuideView" class="menu-panel hidden">
+        <div class="panel-header">
+          <h2>How to Play</h2>
+        </div>
+        <div class="guide-list">
+          <div class="guide-item">
+            <strong>Controls</strong>
+            Touch &amp; drag up or down anywhere, use <b>W / S</b> or <b>Arrow Keys</b>, or fly with a controller.
+          </div>
+          <div class="guide-item">
+            <strong>Hunt for Stamina</strong>
+            Catch ground prey (mice, chipmunks, snakes, squirrels) and sky prey (moths, dragonflies, songbirds) to keep your stamina up.
+          </div>
+          <div class="guide-item">
+            <strong>Watch for Predators</strong>
+            Bobcats are lethal—keep altitude when they prowl. Dodge fishers, foxes, raccoons, crows, and hawks.
+          </div>
+        </div>
+        <button class="primary-btn" id="pauseGuideBackBtn" type="button">Back to Pause</button>
+      </div>
     </div>
   </div>
 
@@ -817,7 +1121,10 @@
     <p id="reunionStats">You returned home safely to your three owlets in the Catskills oak.</p>
     <div class="flight-summary" id="flightSummary"></div>
     <div class="next-flight-preview" id="nextFlightPreview">Next: Flight 2 — Faster Wind &amp; Sharper Predators</div>
-    <button class="primary-btn" id="playAgainBtn" type="button">Fly Again (Flight 2)</button>
+    <div class="menu-btn-stack">
+      <button class="primary-btn" id="playAgainBtn" type="button">Fly Again (Flight 2)</button>
+      <button class="secondary-btn" id="reunionMenuBtn" type="button">Main Menu</button>
+    </div>
   </div>
 
   <script>
@@ -843,28 +1150,37 @@
       const iconVolumeMuted = document.getElementById('iconVolumeMuted');
 
       const bootSplash = document.getElementById('bootSplash');
-      const splashImg = document.getElementById('splashImg');
       const splashBarFill = document.getElementById('splashBarFill');
       const splashStatus = document.getElementById('splashStatus');
+      const pauseBtn = document.getElementById('pauseBtn');
+      const pauseOverlay = document.getElementById('pauseOverlay');
+      const pauseMainView = document.getElementById('pauseMainView');
+      const pauseGuideView = document.getElementById('pauseGuideView');
+      const pauseCrest = document.getElementById('pauseCrest');
+      const pauseStatsPill = document.getElementById('pauseStatsPill');
+      const resumeBtn = document.getElementById('resumeBtn');
+      const pauseRestartBtn = document.getElementById('pauseRestartBtn');
+      const pauseSoundBtn = document.getElementById('pauseSoundBtn');
+      const pauseGuideBtn = document.getElementById('pauseGuideBtn');
+      const pauseGuideBackBtn = document.getElementById('pauseGuideBackBtn');
+      const pauseMainMenuBtn = document.getElementById('pauseMainMenuBtn');
 
-      if (splashImg) {
-        const splashFallbacks = [
-          'owl-icon-big.png',
-          'owl-icon.png',
-          'owl-icon.jpg',
-          'Assets/owl-icon-big.jpg',
-          'Assets/owl-icon.png'
-        ];
-        let splashFallbackIdx = 0;
-        splashImg.onerror = () => {
-          if (splashFallbackIdx < splashFallbacks.length) {
-            splashImg.src = splashFallbacks[splashFallbackIdx++];
-          }
-        };
-      }
-      requestAnimationFrame(() => {
-        if (bootSplash) bootSplash.classList.add('expanded');
-      });
+      const menuMainView = document.getElementById('menuMainView');
+      const menuGuideView = document.getElementById('menuGuideView');
+      const menuSettingsView = document.getElementById('menuSettingsView');
+      const gameOverMenuBtn = document.getElementById('gameOverMenuBtn');
+      const howToPlayBtn = document.getElementById('howToPlayBtn');
+      const settingsBtn = document.getElementById('settingsBtn');
+      const guideBackBtn = document.getElementById('guideBackBtn');
+      const settingsBackBtn = document.getElementById('settingsBackBtn');
+      const settingSoundBtn = document.getElementById('settingSoundBtn');
+      const settingFlightDesc = document.getElementById('settingFlightDesc');
+      const flightPrevBtn = document.getElementById('flightPrevBtn');
+      const flightNextBtn = document.getElementById('flightNextBtn');
+      const flightSelectVal = document.getElementById('flightSelectVal');
+      const settingFullscreenBtn = document.getElementById('settingFullscreenBtn');
+      const resetRecordsBtn = document.getElementById('resetRecordsBtn');
+      const reunionMenuBtn = document.getElementById('reunionMenuBtn');
 
       function enterAndroidGameMode() {
         try {
@@ -978,6 +1294,11 @@
             ? `Flight ${flightLevel} • ${tier.title}`
             : 'Owl Flight Simulator';
         }
+        const maxUnlocked = Math.max(1, highestFlightCleared + 1);
+        if (flightSelectVal) flightSelectVal.textContent = String(flightLevel);
+        if (settingFlightDesc) settingFlightDesc.textContent = `Flight ${flightLevel} • ${tier.title}`;
+        if (flightPrevBtn) flightPrevBtn.disabled = flightLevel <= 1;
+        if (flightNextBtn) flightNextBtn.disabled = flightLevel >= maxUnlocked;
       }
 
       let W = 1280;
@@ -1968,12 +2289,23 @@
       });
       window.addEventListener('focus', syncMusicPlayback);
 
-      function toggleMusicState() {
-        musicEnabled = !musicEnabled;
+      function syncSoundButtonsUI() {
         iconVolumeOn.style.display = musicEnabled ? 'block' : 'none';
         iconVolumeMuted.style.display = musicEnabled ? 'none' : 'block';
         musicBtn.classList.toggle('is-muted', !musicEnabled);
         musicBtn.setAttribute('aria-label', musicEnabled ? 'Mute music' : 'Unmute music');
+        if (settingSoundBtn) {
+          settingSoundBtn.textContent = musicEnabled ? 'On' : 'Muted';
+          settingSoundBtn.classList.toggle('is-on', musicEnabled);
+        }
+        if (pauseSoundBtn) {
+          pauseSoundBtn.textContent = musicEnabled ? 'Sound: On' : 'Sound: Muted';
+        }
+      }
+
+      function toggleMusicState() {
+        musicEnabled = !musicEnabled;
+        syncSoundButtonsUI();
         syncMusicPlayback();
       }
 
@@ -2388,11 +2720,22 @@
       const keys = {};
       window.addEventListener('keydown', (e) => {
         keys[e.code] = true;
+        if (e.code === 'Escape' || e.code === 'KeyP') {
+          if (gameState === 'playing') {
+            pauseGame();
+          } else if (gameState === 'paused') {
+            resumeGame();
+          }
+          return;
+        }
         if ((e.code === 'Enter' || e.code === 'Space') && gameState !== 'playing') {
-          if (gameState === 'reunion' && nestSequence.phase === 'complete') {
+          if (gameState === 'paused') {
+            resumeGame();
+          } else if (gameState === 'reunion' && nestSequence.phase === 'complete') {
             startNextFlight();
-          } else {
-            startNewRun();
+          } else if (gameState === 'menu' || gameState === 'gameover') {
+            const onMain = !menuMainView || menuMainView.style.display !== 'none';
+            if (onMain) triggerStartRun();
           }
         }
       });
@@ -2454,11 +2797,16 @@
             (pad.buttons[0] && pad.buttons[0].pressed) ||
             (pad.buttons[9] && pad.buttons[9].pressed)
           );
-          if (startPressed && !prevPadStart && gameState !== 'playing') {
-            if (gameState === 'reunion' && nestSequence.phase === 'complete') {
+          const optionsPressed = Boolean(pad.buttons[9] && pad.buttons[9].pressed);
+          if (optionsPressed && !prevPadStart && gameState === 'playing') {
+            pauseGame();
+          } else if (startPressed && !prevPadStart && gameState !== 'playing') {
+            if (gameState === 'paused') {
+              resumeGame();
+            } else if (gameState === 'reunion' && nestSequence.phase === 'complete') {
               startNextFlight();
-            } else {
-              startNewRun();
+            } else if (gameState === 'menu' || gameState === 'gameover') {
+              triggerStartRun();
             }
           }
           prevPadStart = startPressed;
@@ -2580,6 +2928,182 @@
         return Math.min(W * 0.68, W - 205);
       }
 
+      function showMenuSubView(view) {
+        if (menuMainView) menuMainView.style.display = view === 'main' ? 'block' : 'none';
+        if (menuGuideView) menuGuideView.classList.toggle('hidden', view !== 'guide');
+        if (menuSettingsView) menuSettingsView.classList.toggle('hidden', view !== 'settings');
+      }
+
+      function showPauseSubView(view) {
+        if (pauseMainView) pauseMainView.style.display = view === 'main' ? 'block' : 'none';
+        if (pauseGuideView) pauseGuideView.classList.toggle('hidden', view !== 'guide');
+      }
+
+      function syncPauseButtonVisibility() {
+        if (!pauseBtn) return;
+        const show = gameState === 'playing' || gameState === 'paused';
+        pauseBtn.style.display = show ? 'inline-flex' : 'none';
+      }
+
+      function syncFullscreenButtonUI() {
+        if (!settingFullscreenBtn) return;
+        const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        settingFullscreenBtn.textContent = isFs ? 'Exit' : 'Enter';
+        settingFullscreenBtn.classList.toggle('is-on', isFs);
+      }
+
+      document.addEventListener('fullscreenchange', syncFullscreenButtonUI);
+      document.addEventListener('webkitfullscreenchange', syncFullscreenButtonUI);
+
+      function openMainMenu() {
+        gameState = 'menu';
+        stopFlightMusic(true);
+        if (pauseOverlay) pauseOverlay.classList.add('hidden');
+        reunionBanner.classList.add('hidden');
+        showMenuSubView('main');
+        syncFlightUI();
+        const tier = getFlightTierInfo(flightLevel);
+        menuTitle.textContent = 'Nest Run';
+        menuSubtitle.textContent = 'Survive a 90-second night hunt through the Catskills—catch forest and aerial prey in the dark, watch out for lethal bobcat ambushes, and evade crow packs and diving hawks to make it home to your three owlets by morning.';
+        startBtn.textContent = flightLevel > 1 ? `Play Flight ${flightLevel}` : 'Play';
+        if (gameOverMenuBtn) gameOverMenuBtn.style.display = 'none';
+        menuOverlay.classList.remove('hidden');
+        syncPauseButtonVisibility();
+      }
+
+      function pauseGame() {
+        if (gameState !== 'playing') return;
+        gameState = 'paused';
+        touchActive = false;
+        touchTargetY = null;
+        touchDy = 0;
+        bgMusic.pause();
+        barredOwlAudio.pause();
+        const tier = getFlightTierInfo(flightLevel);
+        if (pauseCrest) pauseCrest.textContent = `Flight ${flightLevel} • ${tier.title}`;
+        if (pauseStatsPill) {
+          const rem = nestSequence.active ? 'Nest!' : formatRemainingTime(Math.max(0, NEST_ARRIVAL_TIME - elapsedTime));
+          pauseStatsPill.textContent = `Stamina: ${Math.round(hp)} / ${MAX_HP} • To Nest: ${rem}`;
+        }
+        syncSoundButtonsUI();
+        showPauseSubView('main');
+        if (pauseOverlay) pauseOverlay.classList.remove('hidden');
+        syncPauseButtonVisibility();
+      }
+
+      function resumeGame() {
+        if (gameState !== 'paused') return;
+        gameState = 'playing';
+        lastTs = 0;
+        if (pauseOverlay) pauseOverlay.classList.add('hidden');
+        syncPauseButtonVisibility();
+        syncMusicPlayback();
+      }
+
+      if (pauseBtn) {
+        pauseBtn.addEventListener('click', () => {
+          if (gameState === 'playing') pauseGame();
+          else if (gameState === 'paused') resumeGame();
+        });
+      }
+      if (resumeBtn) resumeBtn.addEventListener('click', resumeGame);
+      if (pauseRestartBtn) {
+        pauseRestartBtn.addEventListener('click', () => {
+          if (pauseOverlay) pauseOverlay.classList.add('hidden');
+          triggerStartRun();
+        });
+      }
+      if (pauseSoundBtn) pauseSoundBtn.addEventListener('click', toggleMusicState);
+      if (pauseGuideBtn) pauseGuideBtn.addEventListener('click', () => showPauseSubView('guide'));
+      if (pauseGuideBackBtn) pauseGuideBackBtn.addEventListener('click', () => showPauseSubView('main'));
+      if (pauseMainMenuBtn) pauseMainMenuBtn.addEventListener('click', openMainMenu);
+
+      if (gameOverMenuBtn) gameOverMenuBtn.addEventListener('click', openMainMenu);
+      if (reunionMenuBtn) reunionMenuBtn.addEventListener('click', openMainMenu);
+      if (howToPlayBtn) howToPlayBtn.addEventListener('click', () => showMenuSubView('guide'));
+      if (settingsBtn) {
+        settingsBtn.addEventListener('click', () => {
+          syncFlightUI();
+          syncSoundButtonsUI();
+          syncFullscreenButtonUI();
+          showMenuSubView('settings');
+        });
+      }
+      if (guideBackBtn) guideBackBtn.addEventListener('click', () => showMenuSubView('main'));
+      if (settingsBackBtn) settingsBackBtn.addEventListener('click', () => showMenuSubView('main'));
+      if (settingSoundBtn) settingSoundBtn.addEventListener('click', toggleMusicState);
+
+      if (flightPrevBtn) {
+        flightPrevBtn.addEventListener('click', () => {
+          if (flightLevel > 1) {
+            flightLevel--;
+            syncFlightUI();
+            if (gameState === 'menu') {
+              startBtn.textContent = flightLevel > 1 ? `Play Flight ${flightLevel}` : 'Play';
+            }
+          }
+        });
+      }
+      if (flightNextBtn) {
+        flightNextBtn.addEventListener('click', () => {
+          const maxUnlocked = Math.max(1, highestFlightCleared + 1);
+          if (flightLevel < maxUnlocked) {
+            flightLevel++;
+            syncFlightUI();
+            if (gameState === 'menu') {
+              startBtn.textContent = flightLevel > 1 ? `Play Flight ${flightLevel}` : 'Play';
+            }
+          }
+        });
+      }
+
+      if (settingFullscreenBtn) {
+        settingFullscreenBtn.addEventListener('click', () => {
+          const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+          if (isFs) {
+            try {
+              if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+              else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            } catch (_) {}
+          } else {
+            enterAndroidGameMode();
+          }
+          setTimeout(syncFullscreenButtonUI, 120);
+        });
+      }
+
+      let resetArmed = false;
+      let resetTimer = null;
+      if (resetRecordsBtn) {
+        resetRecordsBtn.addEventListener('click', () => {
+          if (!resetArmed) {
+            resetArmed = true;
+            resetRecordsBtn.textContent = 'Confirm?';
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(() => {
+              resetArmed = false;
+              resetRecordsBtn.textContent = 'Reset';
+            }, 3000);
+          } else {
+            resetArmed = false;
+            clearTimeout(resetTimer);
+            highestFlightCleared = 0;
+            bestCatchesRecord = 0;
+            flightLevel = 1;
+            try {
+              localStorage.removeItem('nestRun_highestCleared');
+              localStorage.removeItem('nestRun_bestCatches');
+              localStorage.removeItem('motherOwl_highestCleared');
+              localStorage.removeItem('motherOwl_bestCatches');
+            } catch (_) {}
+            resetRecordsBtn.textContent = 'Cleared';
+            syncFlightUI();
+            if (gameState === 'menu') startBtn.textContent = 'Play';
+            setTimeout(() => { resetRecordsBtn.textContent = 'Reset'; }, 1400);
+          }
+        });
+      }
+
       let lastStartTriggerTs = 0;
       function triggerStartRun() {
         const now = performance.now ? performance.now() : Date.now();
@@ -2653,8 +3177,12 @@
         nestSequence.chimePlayed = false;
 
         syncFlightUI();
+        showMenuSubView('main');
+        if (pauseOverlay) pauseOverlay.classList.add('hidden');
+        if (gameOverMenuBtn) gameOverMenuBtn.style.display = 'none';
         menuOverlay.classList.add('hidden');
         reunionBanner.classList.add('hidden');
+        syncPauseButtonVisibility();
         updateHUD(false);
         updateNestProgressUI();
 
@@ -3141,8 +3669,11 @@
               menuTitle.textContent = `Exhausted on Flight ${flightLevel}`;
               menuSubtitle.textContent = `${awayText} You caught ${catchesCount} prey before running out of stamina. Hunt aerial prey in the sky or swoop low for larger catches!`;
             }
+            showMenuSubView('main');
+            if (gameOverMenuBtn) gameOverMenuBtn.style.display = 'block';
             startBtn.textContent = flightLevel > 1 ? `Retry Flight ${flightLevel}` : 'Try Again';
             menuOverlay.classList.remove('hidden');
+            syncPauseButtonVisibility();
             return;
           }
 
@@ -3366,6 +3897,7 @@
                 nextFlightPreview.textContent = `Up Next: Flight ${nextLevel} (${nextTier.title}) — ${nextTier.desc}`;
                 playAgainBtn.textContent = `Fly Again • Flight ${nextLevel}`;
                 reunionBanner.classList.remove('hidden');
+                syncPauseButtonVisibility();
               }
             }
           }
@@ -4543,6 +5075,9 @@
         owl.x = getFlightOwlX();
         owl.y = H * 0.36;
         syncFlightUI();
+        syncSoundButtonsUI();
+        syncFullscreenButtonUI();
+        syncPauseButtonVisibility();
         updateHUD(false);
         updateNestProgressUI();
         requestAnimationFrame(loop);
@@ -4555,7 +5090,7 @@
           const pct = Math.min(100, Math.round((loadedBootAssets / TOTAL_BOOT_ASSETS) * 100));
           if (splashBarFill) splashBarFill.style.width = `${Math.max(6, pct)}%`;
           if (splashStatus) {
-            splashStatus.textContent = pct >= 100 ? 'Ready to Fly!' : `Loading Catskills... ${pct}%`;
+            splashStatus.textContent = pct >= 100 ? 'Ready to Fly!' : `Loading Nest Run: Owl Flight Simulator... ${pct}%`;
           }
           return res;
         });
@@ -4831,7 +5366,7 @@
         if (splashBarFill) splashBarFill.style.width = '100%';
         if (splashStatus) splashStatus.textContent = 'Ready to Fly!';
         const elapsedSplash = (performance.now ? performance.now() : Date.now()) - splashStartTs;
-        const remainingSplash = Math.max(0, 950 - elapsedSplash);
+        const remainingSplash = Math.max(0, 650 - elapsedSplash);
         setTimeout(() => {
           if (bootSplash) {
             bootSplash.classList.add('fade-out');
