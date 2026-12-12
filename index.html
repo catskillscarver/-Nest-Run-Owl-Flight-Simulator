@@ -9,8 +9,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Nest Run" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="Assets/owl-icon.png" />
-  <link rel="apple-touch-icon" href="Assets/owl-icon.png" />
+  <link rel="icon" type="image/png" href="owl-icon.png" />
+  <link rel="apple-touch-icon" href="owl-icon.png" />
   <title>Nest Run: Owl Flight Simulator</title>
   <style>
     * {
@@ -413,37 +413,6 @@
       transform: translateY(1px);
     }
 
-    .hud-dev-btn {
-      appearance: none;
-      height: 42px;
-      padding: 0 12px;
-      border: 2px solid #4a3525;
-      background: linear-gradient(180deg, rgba(247, 239, 224, 0.96) 0%, rgba(235, 222, 198, 0.96) 100%);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: #6f3f19;
-      border-radius: 13px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(24, 16, 10, 0.28), inset 0 1px 0 rgba(255, 250, 240, 0.75);
-      transition: transform 0.1s ease, background 0.15s ease;
-    }
-
-    .hud-dev-btn:hover {
-      background: linear-gradient(180deg, #fcf7ee 0%, #efe3cc 100%);
-    }
-
-    .hud-dev-btn:active {
-      transform: translateY(1px);
-    }
-
     .overlay {
       position: fixed;
       inset: 0;
@@ -761,7 +730,7 @@
   <!-- Android-style Boot / Loading Splash Screen -->
   <div id="bootSplash" role="status" aria-live="polite">
     <div class="splash-art-wrap">
-      <img id="splashImg" src="Assets/owl-icon-big.jpg" alt="Nest Run: Owl Flight Simulator" />
+      <img id="splashImg" src="owl-icon-big.jpg" alt="Nest Run: Owl Flight Simulator" />
     </div>
     <div class="splash-loader">
       <div class="splash-bar-track">
@@ -817,7 +786,6 @@
     </div>
 
     <div class="hud-controls">
-      <button class="hud-dev-btn" id="devSkipBtn" type="button" title="Developer: Skip to Nest">Skip to End</button>
       <button class="hud-icon-btn" id="musicBtn" type="button" aria-label="Mute music" title="Toggle Sound">
         <svg id="iconVolumeOn" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
@@ -870,7 +838,6 @@
       const nestFill = document.getElementById('nestFill');
       const nestThumb = document.getElementById('nestThumb');
       const nestTimeText = document.getElementById('nestTimeText');
-      const devSkipBtn = document.getElementById('devSkipBtn');
       const musicBtn = document.getElementById('musicBtn');
       const iconVolumeOn = document.getElementById('iconVolumeOn');
       const iconVolumeMuted = document.getElementById('iconVolumeMuted');
@@ -882,10 +849,11 @@
 
       if (splashImg) {
         const splashFallbacks = [
-          'Assets/owl-icon-big.png',
-          'owl-icon-big.jpg',
-          'Assets/owl-icon.png',
-          'Assets/owl-icon.jpg'
+          'owl-icon-big.png',
+          'owl-icon.png',
+          'owl-icon.jpg',
+          'Assets/owl-icon-big.jpg',
+          'Assets/owl-icon.png'
         ];
         let splashFallbackIdx = 0;
         splashImg.onerror = () => {
@@ -1048,8 +1016,8 @@
         return new Promise((resolve) => {
           const candidates = [];
           for (const name of filenames) {
-            candidates.push(`Assets/${name}?v=${ASSET_CACHE_BUST}`);
             candidates.push(`${name}?v=${ASSET_CACHE_BUST}`);
+            candidates.push(`Assets/${name}?v=${ASSET_CACHE_BUST}`);
           }
           let idx = 0;
           const img = new Image();
@@ -1912,22 +1880,22 @@
       bgMusic.loop = false;
       bgMusic.volume = 0.36;
       bgMusic.preload = 'auto';
-      bgMusic.src = 'Assets/music.mp3';
+      bgMusic.src = 'music.mp3';
       bgMusic.onerror = () => {
-        if (!bgMusic.dataset.triedRoot) {
-          bgMusic.dataset.triedRoot = '1';
-          bgMusic.src = 'music.mp3';
+        if (!bgMusic.dataset.triedAssets) {
+          bgMusic.dataset.triedAssets = '1';
+          bgMusic.src = 'Assets/music.mp3';
         }
       };
 
       const barredOwlAudio = new Audio();
       barredOwlAudio.volume = 0.50;
       barredOwlAudio.preload = 'auto';
-      barredOwlAudio.src = 'Assets/barred-owl.mp3';
+      barredOwlAudio.src = 'barred-owl.mp3';
       barredOwlAudio.onerror = () => {
-        if (!barredOwlAudio.dataset.triedRoot) {
-          barredOwlAudio.dataset.triedRoot = '1';
-          barredOwlAudio.src = 'barred-owl.mp3';
+        if (!barredOwlAudio.dataset.triedAssets) {
+          barredOwlAudio.dataset.triedAssets = '1';
+          barredOwlAudio.src = 'Assets/barred-owl.mp3';
         }
       };
       let barredOwlCallTimer = 8.0;
@@ -2010,22 +1978,6 @@
       }
 
       musicBtn.addEventListener('click', toggleMusicState);
-
-      if (devSkipBtn) {
-        devSkipBtn.addEventListener('click', () => {
-          if (gameState !== 'playing' || nestSequence.active) return;
-          elapsedTime = Math.max(elapsedTime, NEST_ARRIVAL_TIME - 0.4);
-          try {
-            if (Number.isFinite(bgMusic.duration) && bgMusic.duration > 0) {
-              bgMusic.currentTime = Math.min(elapsedTime, Math.max(0, bgMusic.duration - 0.5));
-            } else {
-              bgMusic.currentTime = elapsedTime;
-            }
-            syncMusicPlayback();
-          } catch (_) {}
-          updateNestProgressUI();
-        });
-      }
 
       function playSquishCatchSound(isInsect = false) {
         ensureAudioCtx();
