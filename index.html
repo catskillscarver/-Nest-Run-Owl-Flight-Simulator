@@ -1058,7 +1058,7 @@
         <div class="setting-row">
           <div class="setting-meta">
             <div class="setting-label">Fullscreen Mode</div>
-            <div class="setting-sub">Immersive landscape view</div>
+            <div class="setting-sub">Immersive fullscreen view</div>
           </div>
           <button class="setting-action" id="settingFullscreenBtn" type="button">Enter</button>
         </div>
@@ -1193,11 +1193,7 @@
             }
           }
         } catch (_) {}
-        try {
-          if (screen.orientation && screen.orientation.lock) {
-            screen.orientation.lock('landscape').catch(() => {});
-          }
-        } catch (_) {}
+
       }
 
       const menuOverlay = document.getElementById('menuOverlay');
@@ -1350,10 +1346,17 @@
           }
           const candidates = [];
           for (const v of rootNames) {
-            candidates.push(`${v}?v=${ASSET_CACHE_BUST}`);
+            candidates.push(`${encodeURIComponent(v)}?v=${ASSET_CACHE_BUST}`);
+          }
+          // Fallback for filenames accidentally saved with a hidden leading space (e.g. non-breaking space)
+          const leadingSpaces = ['\u00A0', ' ', '\u200B', '\u202F', '\u2009'];
+          for (const sp of leadingSpaces) {
+            for (const v of rootNames) {
+              candidates.push(`${encodeURIComponent(sp + v)}?v=${ASSET_CACHE_BUST}`);
+            }
           }
           for (const v of rootNames) {
-            candidates.push(`Assets/${v}?v=${ASSET_CACHE_BUST}`);
+            candidates.push(`Assets/${encodeURIComponent(v)}?v=${ASSET_CACHE_BUST}`);
           }
           let idx = 0;
           const img = new Image();
