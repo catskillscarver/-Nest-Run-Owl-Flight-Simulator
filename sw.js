@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nest-run-v11';
+const CACHE_NAME = 'nest-run-v12';
 const CORE_ASSETS = [
   './',
   './index.html',

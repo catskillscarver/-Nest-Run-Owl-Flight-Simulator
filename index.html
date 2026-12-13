@@ -377,8 +377,8 @@
 
     .hud-icon-btn {
       appearance: none;
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border: 2px solid #4a3525;
       background: linear-gradient(180deg, rgba(247, 239, 224, 0.96) 0%, rgba(235, 222, 198, 0.96) 100%);
       backdrop-filter: blur(8px);
@@ -390,13 +390,30 @@
       align-items: center;
       justify-content: center;
       box-shadow: 0 4px 12px rgba(24, 16, 10, 0.28), inset 0 1px 0 rgba(255, 250, 240, 0.75);
-      transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.1s ease, filter 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .hud-icon-btn.has-timber-sm {
+      border: none;
+      background-color: transparent;
+      background-image: var(--timber-btn-sm-url);
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      box-shadow: none;
+      color: #facc15;
+      filter: drop-shadow(0 3px 6px rgba(16, 10, 5, 0.58));
     }
 
     .hud-icon-btn svg {
-      width: 20px;
-      height: 20px;
+      width: 21px;
+      height: 21px;
       fill: currentColor;
+    }
+
+    .hud-icon-btn.has-timber-sm svg {
+      filter: drop-shadow(0 1px 1.5px rgba(15, 9, 4, 0.95));
     }
 
     .hud-icon-btn.is-muted {
@@ -405,12 +422,26 @@
       background: linear-gradient(180deg, rgba(240, 228, 212, 0.95) 0%, rgba(224, 208, 188, 0.95) 100%);
     }
 
+    .hud-icon-btn.has-timber-sm.is-muted {
+      border: none;
+      background-color: transparent;
+      background-image: var(--timber-btn-sm-url);
+      color: #fca5a5;
+      filter: drop-shadow(0 3px 6px rgba(16, 10, 5, 0.58)) saturate(0.75);
+    }
+
     .hud-icon-btn:hover {
       background: linear-gradient(180deg, #fcf7ee 0%, #efe3cc 100%);
     }
 
+    .hud-icon-btn.has-timber-sm:hover {
+      background-color: transparent;
+      background-image: var(--timber-btn-sm-url);
+      filter: drop-shadow(0 4px 8px rgba(16, 10, 5, 0.68)) brightness(1.06);
+    }
+
     .hud-icon-btn:active {
-      transform: translateY(1px);
+      transform: translateY(1px) scale(0.96);
     }
 
     .overlay {
@@ -428,6 +459,404 @@
     .overlay.hidden {
       opacity: 0;
       pointer-events: none;
+    }
+
+    /* Full-bleed illustrated landing backdrop for Main Menu */
+    #menuOverlay.has-landing-bg {
+      padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      background-color: #1a2118;
+      background-image:
+        linear-gradient(180deg, rgba(16, 12, 8, 0.34) 0%, rgba(16, 12, 8, 0.0) 22%, rgba(16, 12, 8, 0.0) 76%, rgba(14, 10, 7, 0.36) 100%),
+        var(--menu-landing-url);
+      background-size: cover;
+      background-position: 36% 48%;
+      background-repeat: no-repeat;
+    }
+
+    #menuOverlay.has-landing-bg .card {
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: none;
+      box-shadow: none;
+      max-width: 100%;
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      padding: 0;
+      overflow: visible;
+    }
+
+    #menuOverlay.has-landing-bg.subview-active .card,
+    #menuOverlay.has-landing-bg.gameover-active .card {
+      background: linear-gradient(180deg, rgba(248, 240, 225, 0.96) 0%, rgba(235, 221, 196, 0.96) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 2.5px solid #4a3525;
+      box-shadow: 0 18px 40px rgba(14, 10, 6, 0.52), inset 0 1px 0 rgba(255, 251, 242, 0.85);
+      max-width: 440px;
+      width: 100%;
+      height: auto;
+      padding: 22px 22px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    #menuOverlay.has-landing-bg #menuMainView {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+    }
+
+    #menuOverlay.has-landing-bg.gameover-active #menuMainView {
+      height: auto;
+      gap: 10px;
+    }
+
+    .landing-hero-top {
+      padding-top: 6px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .landing-hero-bottom {
+      margin: auto 4% auto auto;
+      width: min(42vw, 310px);
+      min-width: 215px;
+      padding: 8px 0;
+    }
+
+    @media (max-width: 519px), (max-aspect-ratio: 3/4) {
+      #menuOverlay.has-landing-bg {
+        padding-bottom: max(12px, env(safe-area-inset-bottom));
+      }
+      #menuOverlay.has-landing-bg:not(.gameover-active) .landing-hero-top {
+        padding-top: clamp(72px, 17vh, 150px);
+      }
+      #menuOverlay.has-landing-bg:not(.gameover-active) .landing-hero-bottom {
+        margin: auto auto 4px auto;
+        width: min(64vw, 230px);
+        min-width: 0;
+        padding: 0;
+      }
+      #menuOverlay.has-landing-bg:not(.gameover-active) .menu-plank-stack {
+        gap: 8px;
+      }
+      #menuOverlay.has-landing-bg:not(.gameover-active) .menu-plank-stack .primary-btn,
+      #menuOverlay.has-landing-bg:not(.gameover-active) .menu-plank-stack .secondary-btn {
+        height: clamp(36px, 5.2vh, 42px);
+        min-height: clamp(36px, 5.2vh, 42px);
+        padding: 0 14px;
+        font-size: 16.5px;
+      }
+      #menuOverlay.has-landing-bg:not(.gameover-active) .menu-icon-row {
+        gap: 12px;
+        margin-top: 2px;
+      }
+      #menuOverlay.has-landing-bg:not(.gameover-active) .icon-square-btn {
+        width: clamp(38px, 5.2vh, 44px);
+        height: clamp(38px, 5.2vh, 44px);
+      }
+      #menuOverlay.has-landing-bg:not(.gameover-active) .icon-square-btn svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    #menuOverlay.has-landing-bg.gameover-active .landing-hero-bottom {
+      margin: 0;
+      padding-top: 4px;
+      width: 100%;
+      min-width: 0;
+      max-width: none;
+    }
+
+    #menuOverlay.has-landing-bg .card-crest {
+      background: rgba(24, 16, 10, 0.72);
+      border: 1.5px solid rgba(250, 204, 21, 0.72);
+      color: #fef08a;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      padding: 5px 15px;
+      margin-top: 4px;
+      margin-bottom: 0;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.52);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    #menuOverlay.has-landing-bg.gameover-active .card-crest {
+      background: rgba(188, 108, 37, 0.14);
+      border: 1px solid rgba(154, 86, 28, 0.4);
+      color: #8c4a19;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+      margin-top: 0;
+      margin-bottom: 10px;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+
+    #menuOverlay.has-landing-bg #menuTitle {
+      font-size: clamp(54px, 12vw, 78px);
+      line-height: 0.98;
+      color: #facc15;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      -webkit-text-stroke: 2.6px #180d05;
+      paint-order: stroke fill;
+      text-shadow:
+        0 2px 0 #2a1709,
+        0 4px 0 #1b0e05,
+        0 6px 0 #110803,
+        0 10px 18px rgba(0, 0, 0, 0.88),
+        0 0 26px rgba(250, 204, 21, 0.32);
+      margin-bottom: 6px;
+    }
+
+    #menuOverlay.has-landing-bg.gameover-active #menuTitle {
+      font-size: 27px;
+      color: #2c2016;
+      -webkit-text-stroke: 0;
+      text-shadow: none;
+      margin-bottom: 8px;
+    }
+
+    #menuOverlay.has-landing-bg #menuSubtitle {
+      display: none;
+    }
+
+    #menuOverlay.has-landing-bg.gameover-active #menuSubtitle {
+      display: block;
+      color: #4d3928;
+      font-size: 15px;
+      line-height: 1.52;
+      background: none;
+      border: none;
+      padding: 0;
+      margin-bottom: 14px;
+      box-shadow: none;
+      backdrop-filter: none;
+      text-shadow: none;
+    }
+
+    #menuOverlay.has-landing-bg .best-record-pill {
+      display: none !important;
+    }
+
+    .menu-plank-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      width: 100%;
+    }
+
+    .menu-plank-stack .primary-btn,
+    .menu-plank-stack .secondary-btn {
+      width: 100%;
+      height: 58px;
+      min-height: 58px;
+      padding: 0 20px;
+      font-size: 20px;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-icon-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 4px;
+    }
+
+    .icon-square-btn {
+      appearance: none;
+      width: 56px;
+      height: 56px;
+      border-radius: 13px;
+      border: 2px solid #5c4330;
+      background: linear-gradient(180deg, rgba(255, 250, 240, 0.92) 0%, rgba(233, 218, 191, 0.94) 100%);
+      color: #3a2618;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(36, 22, 12, 0.24), inset 0 1px 0 rgba(255, 253, 248, 0.8);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .icon-square-btn svg {
+      width: 26px;
+      height: 26px;
+      fill: currentColor;
+    }
+
+    body.has-timber-sm .icon-square-btn {
+      border: none;
+      border-radius: 0;
+      background-color: transparent;
+      background-image: var(--timber-btn-sm-url);
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      box-shadow: none;
+      color: #facc15;
+      filter: drop-shadow(0 5px 9px rgba(14, 9, 4, 0.62));
+    }
+
+    body.has-timber-sm .icon-square-btn.is-muted {
+      color: #fca5a5;
+      filter: drop-shadow(0 5px 9px rgba(14, 9, 4, 0.62)) saturate(0.78);
+    }
+
+    body.has-timber-sm .icon-square-btn svg {
+      filter: drop-shadow(0 1.5px 1.5px rgba(15, 9, 4, 0.95));
+    }
+
+    body.has-timber-sm .icon-square-btn:hover {
+      filter: drop-shadow(0 6px 12px rgba(14, 9, 4, 0.72)) brightness(1.07);
+    }
+
+    .icon-square-btn:active {
+      transform: translateY(1px) scale(0.96);
+    }
+
+    /* Select Flight / Continue Sub-panel */
+    .flight-unlock-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 0 auto 12px auto;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(96, 108, 56, 0.14);
+      border: 1px solid rgba(79, 93, 47, 0.38);
+      color: #3e4b22;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .play-panel-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    /* Local Scoreboard */
+    .score-summary-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .score-stat-box {
+      background: rgba(255, 250, 240, 0.72);
+      border: 1px solid rgba(107, 78, 53, 0.32);
+      border-radius: 12px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+
+    .score-stat-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #7c3f18;
+      margin-bottom: 2px;
+    }
+
+    .score-stat-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: #2c2016;
+    }
+
+    .scoreboard-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .score-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 250, 240, 0.68);
+      border: 1px solid rgba(107, 78, 53, 0.28);
+      border-radius: 11px;
+      padding: 8px 12px;
+      font-size: 13.5px;
+      color: #3d2b1f;
+    }
+
+    .score-row-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .score-rank {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(127, 79, 36, 0.16);
+      border: 1px solid rgba(107, 78, 53, 0.4);
+      color: #6f3f19;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .score-row:first-child .score-rank {
+      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+      border-color: #b45309;
+      color: #92400e;
+    }
+
+    .score-run-meta {
+      font-weight: 700;
+      color: #2c2016;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .score-run-sub {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: #6b533e;
+    }
+
+    .score-catches {
+      font-weight: 700;
+      color: #4f5d2f;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .score-empty {
+      text-align: center;
+      padding: 18px 12px;
+      font-size: 14px;
+      color: #6b533e;
+      background: rgba(255, 250, 240, 0.55);
+      border: 1px dashed rgba(107, 78, 53, 0.35);
+      border-radius: 12px;
     }
 
     .card-icon-wrap {
@@ -518,23 +947,85 @@
       padding: 13px 20px;
       border-radius: 13px;
       border: 2px solid #3a2618;
-      background: linear-gradient(180deg, #7f4f24 0%, #583118 100%);
-      color: #fdf6e7;
-      font-size: 16.5px;
+      background: linear-gradient(180deg, #8c5828 0%, #5c3419 100%);
+      color: #facc15;
+      font-size: 18px;
       font-weight: 700;
       letter-spacing: 0.03em;
       cursor: pointer;
+      -webkit-text-stroke: 1.1px #1a1008;
+      paint-order: stroke fill;
+      text-shadow:
+        0 1.5px 0 #1a1008,
+        0 -1px 0 #1a1008,
+        1px 0 0 #1a1008,
+        -1px 0 0 #1a1008,
+        0 3px 7px rgba(0, 0, 0, 0.72);
       box-shadow: 0 5px 14px rgba(36, 22, 12, 0.28), inset 0 1px 0 rgba(244, 196, 132, 0.35);
-      transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.1s ease, filter 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
     }
 
     .primary-btn:hover {
-      background: linear-gradient(180deg, #935c2b 0%, #683b1d 100%);
+      background: linear-gradient(180deg, #9e642e 0%, #6b3d1e 100%);
       box-shadow: 0 6px 16px rgba(36, 22, 12, 0.34), inset 0 1px 0 rgba(244, 196, 132, 0.45);
     }
 
     .primary-btn:active {
-      transform: translateY(1px);
+      transform: translateY(1px) scale(0.975);
+    }
+
+    /* Custom weathered timber plank styling when timber-btn.jpg is loaded */
+    body.has-timber-btn .primary-btn,
+    body.has-timber-btn .secondary-btn {
+      border: none;
+      background-color: transparent;
+      background-image: var(--timber-btn-url);
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      box-shadow: none;
+      border-radius: 0;
+      font-family: 'Baskerville', 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+      color: #facc15;
+      -webkit-text-stroke: 1.25px #180f07;
+      paint-order: stroke fill;
+      text-shadow:
+        0 1.5px 0 #180f07,
+        0 -1px 0 #180f07,
+        1.2px 0 0 #180f07,
+        -1.2px 0 0 #180f07,
+        0 3px 8px rgba(0, 0, 0, 0.85);
+      filter: drop-shadow(0 5px 10px rgba(14, 9, 4, 0.62));
+    }
+
+    body.has-timber-btn .primary-btn {
+      min-height: 58px;
+      padding: 14px 24px;
+      font-size: 21px;
+      letter-spacing: 0.04em;
+    }
+
+    body.has-timber-btn .secondary-btn {
+      min-height: 46px;
+      padding: 10px 16px;
+      font-size: 15.5px;
+      letter-spacing: 0.02em;
+    }
+
+    body.has-timber-btn .secondary-btn.danger-btn {
+      color: #fca5a5;
+    }
+
+    body.has-timber-btn .primary-btn:hover,
+    body.has-timber-btn .secondary-btn:hover {
+      background-color: transparent;
+      background-image: var(--timber-btn-url);
+      filter: drop-shadow(0 6px 13px rgba(14, 9, 4, 0.72)) brightness(1.06);
+    }
+
+    body.has-timber-btn .primary-btn:active,
+    body.has-timber-btn .secondary-btn:active {
+      transform: translateY(1px) scale(0.97);
+      filter: drop-shadow(0 3px 6px rgba(14, 9, 4, 0.55)) brightness(0.97);
     }
 
     #reunionBanner {
@@ -594,6 +1085,27 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       box-shadow: 0 2px 6px rgba(180, 83, 9, 0.2);
+    }
+
+    .reunion-stars {
+      font-size: 28px;
+      letter-spacing: 6px;
+      line-height: 1.1;
+      margin: 2px auto 8px auto;
+      color: #d97706;
+      text-shadow: 0 2px 6px rgba(180, 83, 9, 0.35);
+    }
+
+    .reunion-stars .star-empty {
+      color: rgba(107, 78, 53, 0.28);
+      text-shadow: none;
+    }
+
+    .flight-stars-inline {
+      color: #b45309;
+      letter-spacing: 1.5px;
+      font-size: 13px;
+      margin-left: 4px;
     }
 
     .flight-summary {
@@ -993,43 +1505,113 @@
     <div class="card">
       <!-- Primary Menu View -->
       <div id="menuMainView">
-        <div class="card-icon-wrap" id="cardIconWrap" style="display: none;">
-          <img id="cardIconImg" alt="Nest Run: Owl Flight Simulator" />
+        <div class="landing-hero-top">
+          <div class="card-icon-wrap" id="cardIconWrap" style="display: none;">
+            <img id="cardIconImg" alt="Nest Run: Owl Flight Simulator" />
+          </div>
+          <h1 id="menuTitle">Nest Run</h1>
+          <div class="card-crest" id="menuCrest">Owl Flight Simulator</div>
         </div>
-        <div class="card-crest" id="menuCrest">Owl Flight Simulator</div>
-        <h1 id="menuTitle">Nest Run</h1>
-        <p id="menuSubtitle">Survive a 90-second night hunt through the Catskills—catch forest and aerial prey in the dark, watch out for lethal bobcat ambushes, and evade crow packs and diving hawks to make it home to your three owlets by morning.</p>
-        <div class="best-record-pill" id="bestRecordPill"></div>
-        <div class="menu-btn-stack">
-          <button class="primary-btn" id="startBtn" type="button">Play</button>
-          <button class="secondary-btn" id="gameOverMenuBtn" type="button" style="display: none;">Main Menu</button>
-          <div class="menu-btn-row">
+        <div class="landing-hero-bottom">
+          <p id="menuSubtitle"></p>
+          <div class="best-record-pill" id="bestRecordPill"></div>
+          <div class="menu-plank-stack">
+            <button class="primary-btn" id="startBtn" type="button">Play</button>
             <button class="secondary-btn" id="howToPlayBtn" type="button">How to Play</button>
-            <button class="secondary-btn" id="settingsBtn" type="button">Settings</button>
+            <button class="secondary-btn" id="scoresBtn" type="button">Scores</button>
+            <button class="secondary-btn" id="gameOverMenuBtn" type="button" style="display: none;">Main Menu</button>
+            <div class="menu-icon-row" id="menuIconRow">
+              <button class="icon-square-btn" id="settingsBtn" type="button" aria-label="Settings" title="Settings">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
+                </svg>
+              </button>
+              <button class="icon-square-btn" id="menuVolumeBtn" type="button" aria-label="Mute music" title="Toggle Sound">
+                <svg id="menuIconVolumeOn" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                </svg>
+                <svg id="menuIconVolumeMuted" viewBox="0 0 24 24" aria-hidden="true" style="display: none;">
+                  <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- How to Play Sub-panel -->
+      <!-- Continue / Start Over Sub-panel -->
+      <div id="menuPlayView" class="menu-panel hidden" style="text-align: center;">
+        <div class="panel-header">
+          <h2>Select Flight</h2>
+        </div>
+        <div class="flight-unlock-pill" id="playUnlockPill">Unlocked: Flight 1</div>
+        <div class="setting-row" style="text-align: left;">
+          <div class="setting-meta">
+            <div class="setting-label">Saved Spot</div>
+            <div class="setting-sub" id="playFlightTierDesc">Flight 1 • Midnight Patrol</div>
+          </div>
+          <div class="flight-stepper">
+            <button class="stepper-btn" id="playFlightPrevBtn" type="button" aria-label="Previous unlocked flight">−</button>
+            <span class="stepper-val" id="playFlightVal">1</span>
+            <button class="stepper-btn" id="playFlightNextBtn" type="button" aria-label="Next unlocked flight">+</button>
+          </div>
+        </div>
+        <div class="play-panel-stack">
+          <button class="primary-btn" id="continueFlightBtn" type="button">Continue • Flight 1</button>
+          <button class="secondary-btn" id="startOverBtn" type="button">Start Over • Flight 1</button>
+          <button class="secondary-btn" id="playBackBtn" type="button">Back</button>
+        </div>
+      </div>
+
+      <!-- How to Play & Tips Sub-panel -->
       <div id="menuGuideView" class="menu-panel hidden">
         <div class="panel-header">
-          <h2>How to Play</h2>
+          <h2>How to Play &amp; Tips</h2>
         </div>
         <div class="guide-list">
           <div class="guide-item">
             <strong>Controls</strong>
-            Touch &amp; drag up or down anywhere on screen, use <b>W / S</b> or <b>Arrow Keys</b>, or fly with a game controller. Press <b>Pause</b> (or <b>Esc / P / Options</b>) anytime.
+            Touch &amp; drag up or down anywhere to climb or dive (or use <b>W / S</b>, <b>Arrow Keys</b>, or a controller).
           </div>
           <div class="guide-item">
             <strong>Hunt for Stamina</strong>
-            Your stamina drains as you fly. Catch forest prey (mice, chipmunks, snakes, squirrels) and sky prey (moths, dragonflies, songbirds) to keep flying until dawn.
+            Stamina drains as you fly. Swoop for ground prey (mice, chipmunks, snakes, squirrels) or snatch sky prey (moths, dragonflies, songbirds) to make it to dawn.
           </div>
           <div class="guide-item">
-            <strong>Survive Predators</strong>
-            Bobcats are instant-kill ambushes—stay high when they prowl below. Dodge fishers, foxes, swiping raccoons, crow packs, and diving hawks. Skimming close earns a <b>+4 Close Dodge</b> bonus.
+            <strong>What to Avoid</strong>
+            <b>Bobcats</b> are an instant kill. <b>Fishers</b>, <b>Red Foxes</b>, and swiping <b>Raccoons</b> strike low flyers, while <b>Crows</b> and diving <b>Red-Tailed Hawks</b> attack in the sky.
+          </div>
+          <div class="guide-item">
+            <strong>Dodge &amp; Survival Tips</strong>
+            • <b>Bait &amp; Duck:</b> Fly mid-low to make a bobcat (or fox) leap, then quickly duck underneath as it jumps over you—or stay high.<br/>
+            • <b>Close Dodge (+4):</b> Skimming close past a lunging predator or diving hawk awards +4 stamina.<br/>
+            • <b>Peaceful Wildlife:</b> Deer and black bears won't hurt you.
           </div>
         </div>
         <button class="primary-btn" id="guideBackBtn" type="button">Back</button>
+      </div>
+
+      <!-- Local Scoreboard Sub-panel -->
+      <div id="menuScoresView" class="menu-panel hidden">
+        <div class="panel-header">
+          <h2>Local Scoreboard</h2>
+        </div>
+        <div class="score-summary-bar">
+          <div class="score-stat-box">
+            <div class="score-stat-label">Best Flight</div>
+            <div class="score-stat-val" id="scoreBestFlight">—</div>
+          </div>
+          <div class="score-stat-box">
+            <div class="score-stat-label">Stars</div>
+            <div class="score-stat-val" id="scoreTotalStars">0 / 30</div>
+          </div>
+          <div class="score-stat-box">
+            <div class="score-stat-label">Most Catches</div>
+            <div class="score-stat-val" id="scoreBestCatches">0</div>
+          </div>
+        </div>
+        <div class="scoreboard-list" id="scoreboardList"></div>
+        <button class="primary-btn" id="scoresBackBtn" type="button">Back</button>
       </div>
 
       <!-- Settings Sub-panel -->
@@ -1099,8 +1681,8 @@
             Catch ground prey (mice, chipmunks, snakes, squirrels) and sky prey (moths, dragonflies, songbirds) to keep your stamina up.
           </div>
           <div class="guide-item">
-            <strong>Watch for Predators</strong>
-            Bobcats are lethal—keep altitude when they prowl. Dodge fishers, foxes, raccoons, crows, and hawks.
+            <strong>Avoid &amp; Dodge Tips</strong>
+            Bobcats are lethal—stay high, or bait a leap mid-low and duck underneath! Dodge fishers, foxes, raccoons, crows, and diving hawks. Skimming close earns <b>+4 Stamina</b>.
           </div>
         </div>
         <button class="primary-btn" id="pauseGuideBackBtn" type="button">Back to Pause</button>
@@ -1110,6 +1692,7 @@
 
   <div id="reunionBanner" class="hidden">
     <div class="perfect-flight-badge" id="perfectFlightBadge">★ Perfect Flight — Untouched! ★</div>
+    <div class="reunion-stars" id="reunionStars" aria-label="Flight rating">★★★</div>
     <h2 id="reunionHeading">Safe at the Nest!</h2>
     <p id="reunionStats">You returned home safely to your three owlets in the Catskills oak.</p>
     <div class="flight-summary" id="flightSummary"></div>
@@ -1159,13 +1742,33 @@
       const pauseMainMenuBtn = document.getElementById('pauseMainMenuBtn');
 
       const menuMainView = document.getElementById('menuMainView');
+      const menuPlayView = document.getElementById('menuPlayView');
+      const playUnlockPill = document.getElementById('playUnlockPill');
+      const playFlightTierDesc = document.getElementById('playFlightTierDesc');
+      const playFlightPrevBtn = document.getElementById('playFlightPrevBtn');
+      const playFlightNextBtn = document.getElementById('playFlightNextBtn');
+      const playFlightVal = document.getElementById('playFlightVal');
+      const continueFlightBtn = document.getElementById('continueFlightBtn');
+      const startOverBtn = document.getElementById('startOverBtn');
+      const playBackBtn = document.getElementById('playBackBtn');
       const menuGuideView = document.getElementById('menuGuideView');
+      const menuScoresView = document.getElementById('menuScoresView');
       const menuSettingsView = document.getElementById('menuSettingsView');
+      const menuIconRow = document.getElementById('menuIconRow');
+      const menuVolumeBtn = document.getElementById('menuVolumeBtn');
+      const menuIconVolumeOn = document.getElementById('menuIconVolumeOn');
+      const menuIconVolumeMuted = document.getElementById('menuIconVolumeMuted');
       const gameOverMenuBtn = document.getElementById('gameOverMenuBtn');
       const howToPlayBtn = document.getElementById('howToPlayBtn');
+      const scoresBtn = document.getElementById('scoresBtn');
       const settingsBtn = document.getElementById('settingsBtn');
       const guideBackBtn = document.getElementById('guideBackBtn');
+      const scoresBackBtn = document.getElementById('scoresBackBtn');
       const settingsBackBtn = document.getElementById('settingsBackBtn');
+      const scoreBestFlight = document.getElementById('scoreBestFlight');
+      const scoreTotalStars = document.getElementById('scoreTotalStars');
+      const scoreBestCatches = document.getElementById('scoreBestCatches');
+      const scoreboardList = document.getElementById('scoreboardList');
       const settingSoundBtn = document.getElementById('settingSoundBtn');
       const settingFlightDesc = document.getElementById('settingFlightDesc');
       const flightPrevBtn = document.getElementById('flightPrevBtn');
@@ -1189,6 +1792,7 @@
       const startBtn = document.getElementById('startBtn');
       const reunionBanner = document.getElementById('reunionBanner');
       const perfectFlightBadge = document.getElementById('perfectFlightBadge');
+      const reunionStars = document.getElementById('reunionStars');
       const reunionHeading = document.getElementById('reunionHeading');
       const reunionStats = document.getElementById('reunionStats');
       const flightSummary = document.getElementById('flightSummary');
@@ -1203,17 +1807,71 @@
       const PASSIVE_DRAIN_PER_SEC = 1.05;
       const CANOPY_BAR_HEIGHT = 68;
 
+      const MAX_CAMPAIGN_FLIGHT = 10;
       const FLIGHT_TIERS = [
-        { title: 'Midnight Patrol',    desc: 'Standard night-to-dawn hunt through the Catskills' },
-        { title: 'Deepening Night',    desc: 'Faster wind, sharper predators, heavier stamina drain' },
-        { title: 'Predawn Hunt',       desc: 'Crow packs, earlier red-tailed hawks, leaner prey' },
-        { title: "Hunter's Moon",      desc: 'Relentless ambushes & swift aerial predators' },
-        { title: 'Apex Midnight',      desc: 'Maximum speed & fierce nocturnal predators' }
+        { title: 'First Wing',       desc: 'Calm Catskills night — learn the wind and hunt your first prey' },
+        { title: 'Dusk Patrol',      desc: 'Steadier breeze with early crows and prowling ground hunters' },
+        { title: 'Pine Shadows',     desc: 'Bobcats join the trail and red-tailed hawks enter by mid-flight' },
+        { title: 'Ridge Wind',       desc: 'Brisker mountain gusts and tighter predator ambushes' },
+        { title: 'Deepening Night',  desc: 'Mid-campaign test — quicker dives and heavier stamina burn' },
+        { title: 'Crow Moon',        desc: 'Aggressive crow packs patrolling the sky alongside ground traps' },
+        { title: 'Red-Tail Skies',   desc: 'Hawks arrive early and hunt in coordinated pairs' },
+        { title: "Hunter's Moon",    desc: 'Fast, relentless nocturnal predators from canopy to forest floor' },
+        { title: 'Witching Hour',    desc: 'Razor-thin margins — chain catches and Close Dodges to survive' },
+        { title: 'Apex Midnight',    desc: 'The ultimate Catskills gauntlet — conquer dawn to master the woods' }
       ];
 
       let flightLevel = 1;
       let highestFlightCleared = 0;
+      let savedFlightLevel = 1;
       let bestCatchesRecord = 0;
+      let localScoreboard = [];
+      let flightStarsMap = {};
+
+      function getMaxUnlockedFlight() {
+        return Math.min(MAX_CAMPAIGN_FLIGHT, Math.max(1, highestFlightCleared + 1));
+      }
+
+      function clampUnlockedFlight(level) {
+        const n = parseInt(level, 10);
+        if (Number.isNaN(n) || n < 1) return 1;
+        return Math.min(getMaxUnlockedFlight(), n);
+      }
+
+      function saveFlightSpot(level) {
+        savedFlightLevel = clampUnlockedFlight(level);
+        try {
+          localStorage.setItem('nestRun_savedFlight', String(savedFlightLevel));
+        } catch (_) {}
+      }
+
+      function getFlightStars(level) {
+        return Math.max(0, Math.min(3, parseInt(flightStarsMap[String(level)] || 0, 10) || 0));
+      }
+
+      function getTotalCampaignStars() {
+        let total = 0;
+        for (let lv = 1; lv <= MAX_CAMPAIGN_FLIGHT; lv++) {
+          total += getFlightStars(lv);
+        }
+        return total;
+      }
+
+      function saveFlightStars(level, stars) {
+        const key = String(level);
+        const prev = getFlightStars(level);
+        if (stars > prev) {
+          flightStarsMap[key] = Math.min(3, stars);
+          try {
+            localStorage.setItem('nestRun_flightStars', JSON.stringify(flightStarsMap));
+          } catch (_) {}
+        }
+      }
+
+      function formatStarsText(stars) {
+        const s = Math.max(0, Math.min(3, stars || 0));
+        return '★'.repeat(s) + '☆'.repeat(3 - s);
+      }
 
       try {
         const savedCleared = parseInt(
@@ -1226,9 +1884,83 @@
           localStorage.getItem('motherOwl_bestCatches') || '0',
           10
         );
-        if (!Number.isNaN(savedCleared) && savedCleared > 0) highestFlightCleared = savedCleared;
+        if (!Number.isNaN(savedCleared) && savedCleared > 0) highestFlightCleared = Math.min(MAX_CAMPAIGN_FLIGHT, savedCleared);
         if (!Number.isNaN(savedCatches) && savedCatches > 0) bestCatchesRecord = savedCatches;
+        const rawStars = localStorage.getItem('nestRun_flightStars');
+        if (rawStars) {
+          const parsedStars = JSON.parse(rawStars);
+          if (parsedStars && typeof parsedStars === 'object') flightStarsMap = parsedStars;
+        }
+        const rawSavedSpot = parseInt(localStorage.getItem('nestRun_savedFlight') || '', 10);
+        if (!Number.isNaN(rawSavedSpot) && rawSavedSpot >= 1) {
+          savedFlightLevel = clampUnlockedFlight(rawSavedSpot);
+        } else {
+          savedFlightLevel = getMaxUnlockedFlight();
+        }
+        flightLevel = savedFlightLevel;
+        const savedBoard = localStorage.getItem('nestRun_scoreboard');
+        if (savedBoard) {
+          const parsedBoard = JSON.parse(savedBoard);
+          if (Array.isArray(parsedBoard)) localScoreboard = parsedBoard.slice(0, 5);
+        }
       } catch (_) {}
+
+      function recordScoreboardRun({ flight, catches, cleared, perfect, stamina, timeLeft }) {
+        const entry = {
+          flight: Math.max(1, flight || 1),
+          catches: Math.max(0, catches || 0),
+          cleared: Boolean(cleared),
+          perfect: Boolean(perfect),
+          stamina: Math.round(Math.max(0, stamina || 0)),
+          timeLeft: Math.max(0, Math.ceil(timeLeft || 0))
+        };
+        localScoreboard.push(entry);
+        localScoreboard.sort((a, b) => {
+          if (b.cleared !== a.cleared) return b.cleared ? 1 : -1;
+          if (b.flight !== a.flight) return b.flight - a.flight;
+          if (b.perfect !== a.perfect) return b.perfect ? 1 : -1;
+          if (b.catches !== a.catches) return b.catches - a.catches;
+          return b.stamina - a.stamina;
+        });
+        localScoreboard = localScoreboard.slice(0, 5);
+        try {
+          localStorage.setItem('nestRun_scoreboard', JSON.stringify(localScoreboard));
+        } catch (_) {}
+      }
+
+      function renderLocalScoreboard() {
+        if (scoreBestFlight) {
+          scoreBestFlight.textContent = highestFlightCleared > 0 ? `${highestFlightCleared} / ${MAX_CAMPAIGN_FLIGHT}` : '—';
+        }
+        if (scoreTotalStars) {
+          scoreTotalStars.textContent = `${getTotalCampaignStars()} / ${MAX_CAMPAIGN_FLIGHT * 3}`;
+        }
+        if (scoreBestCatches) {
+          scoreBestCatches.textContent = String(bestCatchesRecord || 0);
+        }
+        if (!scoreboardList) return;
+        if (!localScoreboard || localScoreboard.length === 0) {
+          scoreboardList.innerHTML = '<div class="score-empty">Complete a flight to post your first score.</div>';
+          return;
+        }
+        scoreboardList.innerHTML = localScoreboard.map((run, idx) => {
+          const status = run.cleared
+            ? (run.perfect ? 'Perfect ★' : `Cleared • ${run.stamina} HP`)
+            : `${run.timeLeft}s left`;
+          return (
+            `<div class="score-row">` +
+              `<div class="score-row-left">` +
+                `<span class="score-rank">${idx + 1}</span>` +
+                `<div>` +
+                  `<div class="score-run-meta">Flight ${run.flight}</div>` +
+                  `<div class="score-run-sub">${status}</div>` +
+                `</div>` +
+              `</div>` +
+              `<div class="score-catches">${run.catches} Catches</div>` +
+            `</div>`
+          );
+        }).join('');
+      }
 
       function getFlightTierInfo(level = flightLevel) {
         const idx = Math.min(FLIGHT_TIERS.length - 1, Math.max(0, level - 1));
@@ -1236,23 +1968,31 @@
       }
 
       function getReplayScaling() {
-        const extra = Math.max(0, flightLevel - 1);
-        const capped = Math.min(extra, 6);
-        const introFactor = extra === 0 ? 0.88 : 1.0;
+        const lv = Math.max(1, Math.min(MAX_CAMPAIGN_FLIGHT, flightLevel));
+        const t = (lv - 1) / (MAX_CAMPAIGN_FLIGHT - 1); // 0.0 on Flight 1 -> 1.0 on Flight 10
+        const extra = lv - 1;
         return {
-          level: flightLevel,
+          level: lv,
           extra,
-          scrollMult: (extra === 0 ? 0.92 : 1 + capped * 0.095) * narrowScreenSpeedFactor,
-          drainMult: (extra === 0 ? 0.86 : 1.04 + capped * 0.14),
-          enemySpeedMult: (extra === 0 ? 0.88 : 1.05 + capped * 0.10) * narrowScreenSpeedFactor,
-          enemyDamageMult: (extra === 0 ? 0.88 : 1.05 + capped * 0.11),
-          spawnIntervalMult: Math.max(0.52, (extra === 0 ? 1.18 : 1.0) - capped * 0.085),
-          preyIntervalMult: (extra === 0 ? 0.86 : 1 + capped * 0.075),
-          hawkFirstSpawn: Math.max(5.5, 18.0 - capped * 2.4),
-          maxCrows: Math.min(3, extra === 0 ? 2 : 2 + Math.floor((extra + 1) / 2)),
-          maxHawks: Math.min(3, extra === 0 ? 1 : 2 + Math.floor(extra / 2)),
-          twilightFloor: Math.min(0.22, extra * 0.045),
-          introFactor
+          t,
+          startHp: Math.round(78 - t * 18), // 78 on Flight 1 -> 60 on Flight 10
+          scrollMult: (0.86 + t * 0.52) * narrowScreenSpeedFactor, // 0.86x -> 1.38x
+          drainMult: 0.78 + t * 0.56, // 0.78x -> 1.34x (demanding on 10, always sustainable with hunting)
+          enemySpeedMult: (0.84 + t * 0.48) * narrowScreenSpeedFactor, // 0.84x -> 1.32x
+          enemyDamageMult: 0.80 + t * 0.55, // 0.80x -> 1.35x
+          spawnIntervalMult: 1.28 - t * 0.64, // 1.28x slower on F1 -> 0.64x brisker on F10
+          // Keep prey plentiful enough on high levels so stamina is always winnable with skill
+          preyIntervalMult: 0.84 + t * 0.16, // 0.84x on F1 -> 1.00x on F10
+          crowDawnThreshold: 0.34 - t * 0.18, // 34% dawn on F1 -> 16% on F10
+          hawkDawnThreshold: 0.62 - t * 0.44, // 62% dawn on F1 -> 18% on F10
+          maxCrows: lv <= 2 ? 1 : (lv <= 5 ? 2 : 3),
+          maxHawks: lv <= 3 ? 1 : (lv <= 7 ? 2 : 3),
+          crowPackChance: 0.08 + t * 0.68,
+          hawkPairThreshold: Math.max(0.24, 0.88 - t * 0.60),
+          hawkPairChance: lv <= 2 ? 0 : (0.15 + t * 0.50),
+          predatorWindup: Math.max(0.085, 0.185 - t * 0.095),
+          bobcatEarlyAllow: lv >= 3,
+          twilightFloor: Math.min(0.22, extra * 0.025)
         };
       }
 
@@ -1275,11 +2015,30 @@
             ? `Flight ${flightLevel} • ${tier.title}`
             : 'Owl Flight Simulator';
         }
-        const maxUnlocked = Math.max(1, highestFlightCleared + 1);
+        const maxUnlocked = getMaxUnlockedFlight();
+        flightLevel = clampUnlockedFlight(flightLevel);
+        savedFlightLevel = clampUnlockedFlight(savedFlightLevel);
         if (flightSelectVal) flightSelectVal.textContent = String(flightLevel);
         if (settingFlightDesc) settingFlightDesc.textContent = `Flight ${flightLevel} • ${tier.title}`;
         if (flightPrevBtn) flightPrevBtn.disabled = flightLevel <= 1;
         if (flightNextBtn) flightNextBtn.disabled = flightLevel >= maxUnlocked;
+
+        const totalStars = getTotalCampaignStars();
+        const curStars = getFlightStars(flightLevel);
+        if (playUnlockPill) {
+          const masterTag = highestFlightCleared >= MAX_CAMPAIGN_FLIGHT ? ' • ★ Master' : '';
+          playUnlockPill.textContent = `Unlocked: ${maxUnlocked}/${MAX_CAMPAIGN_FLIGHT} • ${totalStars}/${MAX_CAMPAIGN_FLIGHT * 3} ★${masterTag}`;
+        }
+        if (playFlightVal) playFlightVal.textContent = String(flightLevel);
+        if (playFlightTierDesc) {
+          const starBadge = curStars > 0 ? ` ${formatStarsText(curStars)}` : '';
+          playFlightTierDesc.textContent = `Flight ${flightLevel} • ${tier.title}${starBadge}`;
+        }
+        if (playFlightPrevBtn) playFlightPrevBtn.disabled = flightLevel <= 1;
+        if (playFlightNextBtn) playFlightNextBtn.disabled = flightLevel >= maxUnlocked;
+        if (continueFlightBtn) {
+          continueFlightBtn.textContent = `Continue • Flight ${flightLevel}`;
+        }
       }
 
       let W = 1280;
@@ -1438,8 +2197,8 @@
       }
 
       function removeOuterBackground(img, forceMode = null) {
-        const w = img.naturalWidth;
-        const h = img.naturalHeight;
+        const w = img.naturalWidth || img.width;
+        const h = img.naturalHeight || img.height;
         const off = document.createElement('canvas');
         off.width = w;
         off.height = h;
@@ -1493,7 +2252,7 @@
           const sat = maxC - minC;
 
           if (mode === 'green') {
-            return g >= 80 && (g - Math.max(r, b)) >= 32;
+            return g >= 48 && (g - Math.max(r, b)) >= 18;
           } else if (mode === 'black') {
             return maxC <= 26 && sat <= 18;
           } else if (mode === 'gray') {
@@ -2280,25 +3039,35 @@
       };
 
       const bgMusic = new Audio();
-      bgMusic.loop = false;
+      bgMusic.loop = true;
       bgMusic.volume = 0.36;
       bgMusic.preload = 'auto';
+      bgMusic.autoplay = true;
+      bgMusic.setAttribute('playsinline', '');
       bgMusic.src = 'music.mp3';
       bgMusic.onerror = () => {
         if (!bgMusic.dataset.triedAssets) {
           bgMusic.dataset.triedAssets = '1';
           bgMusic.src = 'Assets/music.mp3';
+          bgMusic.load();
         }
       };
+      bgMusic.addEventListener('canplay', () => {
+        if (gameState === 'menu' && musicEnabled && bgMusic.paused && !document.hidden) {
+          syncMusicPlayback();
+        }
+      });
 
       const barredOwlAudio = new Audio();
       barredOwlAudio.volume = 0.50;
       barredOwlAudio.preload = 'auto';
+      barredOwlAudio.setAttribute('playsinline', '');
       barredOwlAudio.src = 'barred-owl.mp3';
       barredOwlAudio.onerror = () => {
         if (!barredOwlAudio.dataset.triedAssets) {
           barredOwlAudio.dataset.triedAssets = '1';
           barredOwlAudio.src = 'Assets/barred-owl.mp3';
+          barredOwlAudio.load();
         }
       };
       let barredOwlCallTimer = 8.0;
@@ -2320,7 +3089,7 @@
         return Boolean(
           musicEnabled &&
           !document.hidden &&
-          (gameState === 'playing' || gameState === 'reunion')
+          (gameState === 'menu' || gameState === 'playing' || gameState === 'reunion')
         );
       }
 
@@ -2351,11 +3120,12 @@
       }
 
       function syncMusicPlayback() {
+        bgMusic.loop = (gameState === 'menu');
         if (!isActiveFlightMusicAllowed()) {
           bgMusic.pause();
           barredOwlAudio.pause();
         } else {
-          if (!bgMusic.ended) {
+          if (gameState === 'menu' || !bgMusic.ended) {
             bgMusic.play().catch(() => {});
           }
           if (!isAmbientOwlCallAllowed()) {
@@ -2363,6 +3133,20 @@
           }
         }
       }
+
+      // Start menu music immediately on the first interaction if the browser blocked autoplay on load
+      function unlockMenuAudio(e) {
+        if (e && e.target && e.target.closest && (e.target.closest('#menuVolumeBtn') || e.target.closest('#musicBtn'))) {
+          return;
+        }
+        if (gameState === 'menu' && musicEnabled && bgMusic.paused) {
+          ensureAudioCtx();
+          syncMusicPlayback();
+        }
+      }
+      ['touchstart', 'pointerdown', 'mousedown', 'click', 'keydown'].forEach((evt) => {
+        document.addEventListener(evt, unlockMenuAudio, { capture: true, passive: true });
+      });
 
       document.addEventListener('visibilitychange', syncMusicPlayback);
       window.addEventListener('blur', () => {
@@ -2376,6 +3160,12 @@
         iconVolumeMuted.style.display = musicEnabled ? 'none' : 'block';
         musicBtn.classList.toggle('is-muted', !musicEnabled);
         musicBtn.setAttribute('aria-label', musicEnabled ? 'Mute music' : 'Unmute music');
+        if (menuIconVolumeOn) menuIconVolumeOn.style.display = musicEnabled ? 'block' : 'none';
+        if (menuIconVolumeMuted) menuIconVolumeMuted.style.display = musicEnabled ? 'none' : 'block';
+        if (menuVolumeBtn) {
+          menuVolumeBtn.classList.toggle('is-muted', !musicEnabled);
+          menuVolumeBtn.setAttribute('aria-label', musicEnabled ? 'Mute music' : 'Unmute music');
+        }
         if (settingSoundBtn) {
           settingSoundBtn.textContent = musicEnabled ? 'On' : 'Muted';
           settingSoundBtn.classList.toggle('is-on', musicEnabled);
@@ -2392,6 +3182,7 @@
       }
 
       musicBtn.addEventListener('click', toggleMusicState);
+      if (menuVolumeBtn) menuVolumeBtn.addEventListener('click', toggleMusicState);
 
       function playSquishCatchSound(isInsect = false) {
         ensureAudioCtx();
@@ -2452,11 +3243,36 @@
         osc.stop(now + 0.25);
       }
 
-      function playReunionChime() {
+      function playBonusChime(high = false) {
+        if (!musicEnabled) return;
         ensureAudioCtx();
         if (!audioCtx) return;
         const now = audioCtx.currentTime;
-        const notes = [392.0, 493.88, 587.33, 783.99];
+        const notes = high ? [587.33, 783.99, 1046.5] : [523.25, 659.25];
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          const t0 = now + idx * 0.065;
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(0.001, t0);
+          gain.gain.linearRampToValueAtTime(0.11, t0 + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.24);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t0);
+          osc.stop(t0 + 0.25);
+        });
+      }
+
+      function playReunionChime(grandFinale = false) {
+        if (!musicEnabled) return;
+        ensureAudioCtx();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const notes = grandFinale
+          ? [392.0, 493.88, 587.33, 783.99, 987.77, 1174.66]
+          : [392.0, 493.88, 587.33, 783.99];
         notes.forEach((freq, idx) => {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
@@ -2465,11 +3281,11 @@
           osc.frequency.setValueAtTime(freq, t0);
           gain.gain.setValueAtTime(0.001, t0);
           gain.gain.linearRampToValueAtTime(0.16, t0 + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.55);
+          gain.gain.exponentialRampToValueAtTime(0.001, t0 + (grandFinale ? 0.72 : 0.55));
           osc.connect(gain);
           gain.connect(audioCtx.destination);
           osc.start(t0);
-          osc.stop(t0 + 0.56);
+          osc.stop(t0 + (grandFinale ? 0.74 : 0.56));
         });
       }
 
@@ -2478,6 +3294,9 @@
       let hp = START_HP;
       let catchesCount = 0;
       let hitsTaken = 0;
+      let huntStreak = 0;
+      let halfwayAnnounced = false;
+      let finalStretchAnnounced = false;
       let preyBreakdown = {};
       let hitBreakdown = {};
       let screenFlashAlpha = 0;
@@ -3044,9 +3863,12 @@
       }
 
       function showMenuSubView(view) {
-        if (menuMainView) menuMainView.style.display = view === 'main' ? 'block' : 'none';
+        if (menuMainView) menuMainView.style.display = view === 'main' ? 'flex' : 'none';
+        if (menuPlayView) menuPlayView.classList.toggle('hidden', view !== 'play');
         if (menuGuideView) menuGuideView.classList.toggle('hidden', view !== 'guide');
+        if (menuScoresView) menuScoresView.classList.toggle('hidden', view !== 'scores');
         if (menuSettingsView) menuSettingsView.classList.toggle('hidden', view !== 'settings');
+        if (menuOverlay) menuOverlay.classList.toggle('subview-active', view !== 'main');
       }
 
       function showPauseSubView(view) {
@@ -3072,15 +3894,24 @@
 
       function openMainMenu() {
         gameState = 'menu';
-        stopFlightMusic(true);
+        barredOwlAudio.pause();
+        try { barredOwlAudio.currentTime = 0; } catch (_) {}
+        if (bgMusic.ended) {
+          try { bgMusic.currentTime = 0; } catch (_) {}
+        }
+        syncMusicPlayback();
         if (pauseOverlay) pauseOverlay.classList.add('hidden');
         reunionBanner.classList.add('hidden');
+        if (menuOverlay) menuOverlay.classList.remove('gameover-active');
+        if (howToPlayBtn) howToPlayBtn.style.display = 'flex';
+        if (scoresBtn) scoresBtn.style.display = 'flex';
+        if (menuIconRow) menuIconRow.style.display = 'flex';
+        flightLevel = clampUnlockedFlight(savedFlightLevel);
         showMenuSubView('main');
         syncFlightUI();
-        const tier = getFlightTierInfo(flightLevel);
         menuTitle.textContent = 'Nest Run';
-        menuSubtitle.textContent = 'Survive a 90-second night hunt through the Catskills—catch forest and aerial prey in the dark, watch out for lethal bobcat ambushes, and evade crow packs and diving hawks to make it home to your three owlets by morning.';
-        startBtn.textContent = flightLevel > 1 ? `Play Flight ${flightLevel}` : 'Play';
+        menuSubtitle.textContent = '';
+        startBtn.textContent = 'Play';
         if (gameOverMenuBtn) gameOverMenuBtn.style.display = 'none';
         menuOverlay.classList.remove('hidden');
         syncPauseButtonVisibility();
@@ -3138,6 +3969,12 @@
       if (gameOverMenuBtn) gameOverMenuBtn.addEventListener('click', openMainMenu);
       if (reunionMenuBtn) reunionMenuBtn.addEventListener('click', openMainMenu);
       if (howToPlayBtn) howToPlayBtn.addEventListener('click', () => showMenuSubView('guide'));
+      if (scoresBtn) {
+        scoresBtn.addEventListener('click', () => {
+          renderLocalScoreboard();
+          showMenuSubView('scores');
+        });
+      }
       if (settingsBtn) {
         settingsBtn.addEventListener('click', () => {
           syncFlightUI();
@@ -3147,6 +3984,7 @@
         });
       }
       if (guideBackBtn) guideBackBtn.addEventListener('click', () => showMenuSubView('main'));
+      if (scoresBackBtn) scoresBackBtn.addEventListener('click', () => showMenuSubView('main'));
       if (settingsBackBtn) settingsBackBtn.addEventListener('click', () => showMenuSubView('main'));
       if (settingSoundBtn) settingSoundBtn.addEventListener('click', toggleMusicState);
 
@@ -3154,24 +3992,58 @@
         flightPrevBtn.addEventListener('click', () => {
           if (flightLevel > 1) {
             flightLevel--;
+            saveFlightSpot(flightLevel);
             syncFlightUI();
-            if (gameState === 'menu') {
-              startBtn.textContent = flightLevel > 1 ? `Play Flight ${flightLevel}` : 'Play';
-            }
           }
         });
       }
       if (flightNextBtn) {
         flightNextBtn.addEventListener('click', () => {
-          const maxUnlocked = Math.max(1, highestFlightCleared + 1);
+          const maxUnlocked = getMaxUnlockedFlight();
           if (flightLevel < maxUnlocked) {
             flightLevel++;
+            saveFlightSpot(flightLevel);
             syncFlightUI();
-            if (gameState === 'menu') {
-              startBtn.textContent = flightLevel > 1 ? `Play Flight ${flightLevel}` : 'Play';
-            }
           }
         });
+      }
+
+      if (playFlightPrevBtn) {
+        playFlightPrevBtn.addEventListener('click', () => {
+          if (flightLevel > 1) {
+            flightLevel--;
+            saveFlightSpot(flightLevel);
+            syncFlightUI();
+          }
+        });
+      }
+      if (playFlightNextBtn) {
+        playFlightNextBtn.addEventListener('click', () => {
+          const maxUnlocked = getMaxUnlockedFlight();
+          if (flightLevel < maxUnlocked) {
+            flightLevel++;
+            saveFlightSpot(flightLevel);
+            syncFlightUI();
+          }
+        });
+      }
+      if (continueFlightBtn) {
+        continueFlightBtn.addEventListener('click', () => {
+          flightLevel = clampUnlockedFlight(flightLevel);
+          saveFlightSpot(flightLevel);
+          triggerStartRun();
+        });
+      }
+      if (startOverBtn) {
+        startOverBtn.addEventListener('click', () => {
+          flightLevel = 1;
+          saveFlightSpot(1);
+          syncFlightUI();
+          triggerStartRun();
+        });
+      }
+      if (playBackBtn) {
+        playBackBtn.addEventListener('click', () => showMenuSubView('main'));
       }
 
       if (settingFullscreenBtn) {
@@ -3205,14 +4077,21 @@
             resetArmed = false;
             clearTimeout(resetTimer);
             highestFlightCleared = 0;
+            savedFlightLevel = 1;
             bestCatchesRecord = 0;
+            localScoreboard = [];
+            flightStarsMap = {};
             flightLevel = 1;
             try {
               localStorage.removeItem('nestRun_highestCleared');
+              localStorage.removeItem('nestRun_savedFlight');
+              localStorage.removeItem('nestRun_flightStars');
               localStorage.removeItem('nestRun_bestCatches');
+              localStorage.removeItem('nestRun_scoreboard');
               localStorage.removeItem('motherOwl_highestCleared');
               localStorage.removeItem('motherOwl_bestCatches');
             } catch (_) {}
+            renderLocalScoreboard();
             resetRecordsBtn.textContent = 'Cleared';
             syncFlightUI();
             if (gameState === 'menu') startBtn.textContent = 'Play';
@@ -3235,20 +4114,27 @@
         if (now - lastStartTriggerTs < 150) return;
         lastStartTriggerTs = now;
         enterAndroidGameMode();
-        flightLevel++;
+        if (flightLevel < MAX_CAMPAIGN_FLIGHT) {
+          flightLevel++;
+        }
         startNewRun();
       }
 
       function startNewRun() {
         try { ensureAudioCtx(); } catch (_) {}
+        flightLevel = clampUnlockedFlight(flightLevel);
+        saveFlightSpot(flightLevel);
         const rep = getReplayScaling();
         const tier = getFlightTierInfo(flightLevel);
 
         gameState = 'playing';
         elapsedTime = 0;
-        hp = flightLevel === 1 ? 72 : START_HP;
+        hp = rep.startHp || START_HP;
         catchesCount = 0;
         hitsTaken = 0;
+        huntStreak = 0;
+        halfwayAnnounced = false;
+        finalStretchAnnounced = false;
         preyBreakdown = {};
         hitBreakdown = {};
         screenFlashAlpha = 0;
@@ -3295,6 +4181,10 @@
 
         syncFlightUI();
         showMenuSubView('main');
+        if (menuOverlay) menuOverlay.classList.remove('gameover-active');
+        if (howToPlayBtn) howToPlayBtn.style.display = 'flex';
+        if (scoresBtn) scoresBtn.style.display = 'flex';
+        if (menuIconRow) menuIconRow.style.display = 'flex';
         if (pauseOverlay) pauseOverlay.classList.add('hidden');
         if (gameOverMenuBtn) gameOverMenuBtn.style.display = 'none';
         menuOverlay.classList.add('hidden');
@@ -3308,6 +4198,7 @@
         }
         barredOwlCallTimer = 6.0 + Math.random() * 5.0;
         try {
+          bgMusic.loop = false;
           bgMusic.pause();
           bgMusic.currentTime = 0;
           barredOwlAudio.pause();
@@ -3316,10 +4207,20 @@
         } catch (_) {}
       }
 
-      startBtn.addEventListener('click', triggerStartRun);
+      function handleMenuPlayAction() {
+        if (gameState === 'menu' && highestFlightCleared >= 1) {
+          flightLevel = clampUnlockedFlight(savedFlightLevel > 1 ? savedFlightLevel : getMaxUnlockedFlight());
+          syncFlightUI();
+          showMenuSubView('play');
+          return;
+        }
+        triggerStartRun();
+      }
+
+      startBtn.addEventListener('click', handleMenuPlayAction);
       startBtn.addEventListener('touchend', (e) => {
         e.preventDefault();
-        triggerStartRun();
+        handleMenuPlayAction();
       }, { passive: false });
 
       playAgainBtn.addEventListener('click', startNextFlight);
@@ -3472,6 +4373,45 @@
         });
       }
 
+      // Fairness Director: guarantees a playable vertical safe corridor (~180px+) so random spawns are ALWAYS winnable
+      function pickFairAerialY(topBound, bottomBound, extraBlockedYs = []) {
+        const minGap = 175;
+        const blocked = [...extraBlockedYs];
+
+        // Avoid crowding any crow or hawk currently approaching from the right half of the screen
+        for (const c of activeCrows) {
+          if (c.x > W * 0.35) blocked.push(c.y);
+        }
+        for (const h of activeHawks) {
+          if (h.x > W * 0.30) blocked.push(h.y);
+        }
+        // If a ground predator is approaching, keep the upper sky clear enough to fly over its jump
+        const groundThreatNear = Boolean(activePredator && activePredator.x > W * 0.32);
+
+        const usableTop = topBound;
+        const usableBottom = groundThreatNear ? Math.min(bottomBound, groundLineY - 210) : bottomBound;
+        const span = Math.max(30, usableBottom - usableTop);
+
+        // Try random candidates and verify at least one generous safe altitude band stays open
+        const safeTestBands = [
+          topBound + 24,
+          (topBound + bottomBound) * 0.5,
+          bottomBound - 24
+        ];
+
+        for (let attempt = 0; attempt < 8; attempt++) {
+          const candY = usableTop + Math.random() * span;
+          const allBlocked = [...blocked, candY];
+          if (groundThreatNear) allBlocked.push(groundLineY - 125);
+          const hasSafeLane = safeTestBands.some((laneY) =>
+            allBlocked.every((by) => Math.abs(laneY - by) >= minGap * 0.62)
+          );
+          const spacedFromOthers = blocked.every((by) => Math.abs(candY - by) >= 115);
+          if (hasSafeLane && spacedFromOthers) return candY;
+        }
+        return usableTop + Math.random() * span;
+      }
+
       function spawnPredator() {
         if (activePredator || nestSequence.active) return;
         const diff = getDifficultyProgress();
@@ -3479,6 +4419,13 @@
         const worldScroll = getCurrentWorldScrollSpeed();
         if (activePrey && activePrey.x > W - 80) {
           predatorSpawnTimer = 1.1;
+          return;
+        }
+        const incomingAerialCount =
+          activeCrows.filter((c) => c.x > W * 0.55).length +
+          activeHawks.filter((h) => h.x > W * 0.50).length;
+        if (incomingAerialCount >= 2) {
+          predatorSpawnTimer = 0.85;
           return;
         }
         const validSpecs = PREDATOR_TYPES.filter((s) => {
@@ -3495,9 +4442,9 @@
             if (dawn < 0.35) count = 4;
             else if (dawn < 0.65) count = 2;
           } else if (s.name === 'Bobcat') {
-            if (dawn < 0.22 && rep.extra === 0) count = 1;
-            else if (dawn < 0.60) count = 3 + Math.min(2, rep.extra);
-            else if (dawn < 0.88) count = 2 + Math.min(1, rep.extra);
+            if (!rep.bobcatEarlyAllow && dawn < 0.45) count = 0;
+            else if (dawn < 0.60) count = Math.min(5, 1 + Math.floor(rep.extra * 0.45));
+            else if (dawn < 0.88) count = Math.min(4, 1 + Math.floor(rep.extra * 0.35));
             else count = 1;
           } else if (s.name === 'Red Fox') {
             if (dawn >= 0.28 && dawn < 0.55) count = 2 + Math.min(1, rep.extra);
@@ -3618,22 +4565,20 @@
 
         const topBound = CANOPY_BAR_HEIGHT + 50;
         const midLowBound = groundLineY - 120;
-        const y1 = topBound + Math.random() * Math.max(40, (midLowBound - topBound) * 0.72);
+        const y1 = pickFairAerialY(topBound, midLowBound);
         activeCrows.push(createCrowInstance(0, y1));
 
-        const basePackChance = diff < 0.35 ? 0.18 : (diff < 0.70 ? 0.42 : 0.55);
-        const packChance = Math.min(0.92, basePackChance + rep.extra * 0.18);
-        if (Math.random() < packChance) {
-          const offset2 = 190 + Math.random() * 80;
+        const packChance = Math.min(0.84, rep.crowPackChance * (0.65 + diff * 0.45));
+        if (rep.maxCrows >= 2 && activeCrows.length < rep.maxCrows && Math.random() < packChance) {
+          const offset2 = 210 + Math.random() * 85;
           if (canCrossBeforeNest(crowSpeed, 290 + offset2, 0.4)) {
-            const altOffset = y1 < (topBound + midLowBound) * 0.45 ? 145 : -125;
-            const y2 = Math.max(topBound, Math.min(midLowBound, y1 + altOffset));
+            const y2 = pickFairAerialY(topBound, midLowBound, [y1]);
             activeCrows.push(createCrowInstance(offset2, y2));
 
-            if (rep.extra >= 2 && activeCrows.length < rep.maxCrows && Math.random() < 0.45) {
-              const offset3 = 360 + Math.random() * 85;
+            if (rep.maxCrows >= 3 && activeCrows.length < rep.maxCrows && Math.random() < (0.20 + rep.t * 0.35)) {
+              const offset3 = 410 + Math.random() * 90;
               if (canCrossBeforeNest(crowSpeed, 290 + offset3, 0.4)) {
-                const y3 = topBound + Math.random() * Math.max(40, midLowBound - topBound);
+                const y3 = pickFairAerialY(topBound, midLowBound, [y1, y2]);
                 activeCrows.push(createCrowInstance(offset3, y3));
               }
             }
@@ -3676,16 +4621,14 @@
         if (!canCrossBeforeNest(hawkSpeed, 330, 0.4)) return;
 
         const topBound = CANOPY_BAR_HEIGHT + 58;
-        const bottomBound = groundLineY - 90;
-        const y1 = topBound + Math.random() * Math.max(40, bottomBound - topBound);
+        const bottomBound = groundLineY - 95;
+        const y1 = pickFairAerialY(topBound, bottomBound);
         activeHawks.push(createHawkInstance(0, y1));
 
-        const pairThreshold = Math.max(0.30, 0.72 - rep.extra * 0.16);
-        const pairChance = Math.min(0.75, 0.25 + rep.extra * 0.14);
-        if (diff >= pairThreshold && Math.random() < pairChance) {
-          const offset2 = 285 + Math.random() * 90;
+        if (rep.maxHawks >= 2 && activeHawks.length < rep.maxHawks && diff >= rep.hawkPairThreshold && Math.random() < rep.hawkPairChance) {
+          const offset2 = 310 + Math.random() * 95;
           if (canCrossBeforeNest(hawkSpeed, 330 + offset2, 0.4)) {
-            const y2 = y1 < (topBound + bottomBound) * 0.5 ? bottomBound - 28 : topBound + 28;
+            const y2 = pickFairAerialY(topBound, bottomBound, [y1]);
             activeHawks.push(createHawkInstance(offset2, y2));
           }
         }
@@ -3749,6 +4692,14 @@
 
         if (gameState === 'playing') {
           elapsedTime += dt;
+          if (!halfwayAnnounced && elapsedTime >= NEST_ARRIVAL_TIME * 0.5) {
+            halfwayAnnounced = true;
+            addCallout(W * 0.5, H * 0.24, 'Halfway Home!', '#fef08a');
+          }
+          if (!finalStretchAnnounced && !nestSequence.active && (NEST_ARRIVAL_TIME - elapsedTime) <= 15) {
+            finalStretchAnnounced = true;
+            addCallout(W * 0.5, H * 0.24, 'Dawn Breaks — Nest Ahead!', '#fde68a');
+          }
           if (!nestSequence.active && getDawnProgress() < 0.78) {
             barredOwlCallTimer -= dt;
             if (barredOwlCallTimer <= 0) {
@@ -3792,8 +4743,20 @@
               menuTitle.textContent = `Exhausted on Flight ${flightLevel}`;
               menuSubtitle.textContent = `${awayText} You caught ${catchesCount} prey before running out of stamina. Hunt aerial prey in the sky or swoop low for larger catches!`;
             }
+            recordScoreboardRun({
+              flight: flightLevel,
+              catches: catchesCount,
+              cleared: false,
+              perfect: false,
+              stamina: 0,
+              timeLeft: secsLeft
+            });
             showMenuSubView('main');
-            if (gameOverMenuBtn) gameOverMenuBtn.style.display = 'block';
+            if (menuOverlay) menuOverlay.classList.add('gameover-active');
+            if (howToPlayBtn) howToPlayBtn.style.display = 'none';
+            if (scoresBtn) scoresBtn.style.display = 'none';
+            if (menuIconRow) menuIconRow.style.display = 'none';
+            if (gameOverMenuBtn) gameOverMenuBtn.style.display = 'flex';
             startBtn.textContent = flightLevel > 1 ? `Retry Flight ${flightLevel}` : 'Try Again';
             menuOverlay.classList.remove('hidden');
             syncPauseButtonVisibility();
@@ -3965,15 +4928,39 @@
                   playReunionChime();
                 }
 
+                const isPerfectFlight = hitsTaken === 0;
+                const isCampaignFinale = flightLevel >= MAX_CAMPAIGN_FLIGHT;
+                const earnedStars = (isPerfectFlight || (catchesCount >= 12 && hitsTaken <= 1))
+                  ? 3
+                  : ((hp >= 50 || hitsTaken <= 1) ? 2 : 1);
+
+                saveFlightStars(flightLevel, earnedStars);
                 if (flightLevel > highestFlightCleared) {
-                  highestFlightCleared = flightLevel;
+                  highestFlightCleared = Math.min(MAX_CAMPAIGN_FLIGHT, flightLevel);
                   try { localStorage.setItem('nestRun_highestCleared', String(highestFlightCleared)); } catch (_) {}
                 }
+                saveFlightSpot(isCampaignFinale ? MAX_CAMPAIGN_FLIGHT : flightLevel + 1);
                 if (catchesCount > bestCatchesRecord) {
                   bestCatchesRecord = catchesCount;
                   try { localStorage.setItem('nestRun_bestCatches', String(bestCatchesRecord)); } catch (_) {}
                 }
+                recordScoreboardRun({
+                  flight: flightLevel,
+                  catches: catchesCount,
+                  cleared: true,
+                  perfect: isPerfectFlight,
+                  stamina: hp,
+                  timeLeft: 0
+                });
                 syncFlightUI();
+
+                // Celebratory golden sparkle burst around the nest hollow
+                const { hollowX, hollowY } = getNestTreeMetrics();
+                spawnBurst(hollowX, hollowY - 12, '#facc15', isCampaignFinale ? 38 : 24);
+                spawnBurst(hollowX, hollowY - 12, '#fef08a', isCampaignFinale ? 28 : 16);
+                if (isCampaignFinale) {
+                  playReunionChime(true);
+                }
 
                 const pluralizeName = (name, count) => {
                   if (count === 1) return name;
@@ -3990,19 +4977,34 @@
                   return entries.map(([name, count]) => `${count} ${pluralizeName(name, count)}`).join(', ');
                 };
 
-                const isPerfectFlight = hitsTaken === 0;
-                const nextLevel = flightLevel + 1;
-                const nextTier = getFlightTierInfo(nextLevel);
+                if (reunionStars) {
+                  reunionStars.innerHTML =
+                    '★'.repeat(earnedStars) +
+                    `<span class="star-empty">${'★'.repeat(3 - earnedStars)}</span>`;
+                }
 
                 if (perfectFlightBadge) {
-                  perfectFlightBadge.style.display = isPerfectFlight ? 'inline-flex' : 'none';
+                  if (isCampaignFinale) {
+                    perfectFlightBadge.style.display = 'inline-flex';
+                    perfectFlightBadge.textContent = isPerfectFlight
+                      ? '★ Master of the Catskills — Flawless! ★'
+                      : '★ Master of the Catskills — All 10 Flights Cleared! ★';
+                  } else if (isPerfectFlight) {
+                    perfectFlightBadge.style.display = 'inline-flex';
+                    perfectFlightBadge.textContent = '★ Perfect Flight — Untouched! ★';
+                  } else {
+                    perfectFlightBadge.style.display = 'none';
+                  }
                 }
-                reunionHeading.textContent = isPerfectFlight
-                  ? `Perfect Flight ${flightLevel}!`
-                  : `Flight ${flightLevel} Complete!`;
-                reunionStats.textContent = isPerfectFlight
-                  ? `Flawless hunt! You made it home untouched with ${Math.round(hp)} stamina.`
-                  : `You returned home by morning with ${Math.round(hp)} stamina.`;
+
+                reunionHeading.textContent = isCampaignFinale
+                  ? 'Apex Midnight Conquered!'
+                  : (isPerfectFlight ? `Perfect Flight ${flightLevel}!` : `Flight ${flightLevel} Complete!`);
+                reunionStats.textContent = isCampaignFinale
+                  ? `You conquered all 10 Catskills nights and brought your owlets safely to dawn with ${Math.round(hp)} stamina!`
+                  : (isPerfectFlight
+                    ? `Flawless hunt! You made it home untouched with ${Math.round(hp)} stamina.`
+                    : `You returned home by morning with ${Math.round(hp)} stamina.`);
 
                 if (flightSummary) {
                   const preyList = formatBreakdown(preyBreakdown);
@@ -4018,8 +5020,16 @@
                     `<div class="summary-row"><span class="summary-label">Times Hit:</span> <span class="summary-detail">${hitText}</span></div>`;
                 }
 
-                nextFlightPreview.textContent = `Up Next: Flight ${nextLevel} (${nextTier.title}) — ${nextTier.desc}`;
-                playAgainBtn.textContent = `Fly Again • Flight ${nextLevel}`;
+                if (isCampaignFinale) {
+                  const totalStars = getTotalCampaignStars();
+                  nextFlightPreview.textContent = `Campaign Stars: ${totalStars} / ${MAX_CAMPAIGN_FLIGHT * 3} ★ — Replay any flight to chase 3-Star mastery!`;
+                  playAgainBtn.textContent = 'Replay Flight 10';
+                } else {
+                  const nextLevel = flightLevel + 1;
+                  const nextTier = getFlightTierInfo(nextLevel);
+                  nextFlightPreview.textContent = `Up Next: Flight ${nextLevel} (${nextTier.title}) — ${nextTier.desc}`;
+                  playAgainBtn.textContent = `Fly Again • Flight ${nextLevel}`;
+                }
                 reunionBanner.classList.remove('hidden');
                 syncPauseButtonVisibility();
               }
@@ -4175,6 +5185,7 @@
                 if (rectsOverlap(owlBox, strikeBox)) {
                   activeRaccoon.hasStruck = true;
                   hitsTaken++;
+                  huntStreak = 0;
                   hitBreakdown['Raccoon'] = (hitBreakdown['Raccoon'] || 0) + 1;
                   hp = Math.max(0, hp - activeRaccoon.damage);
                   if (hp <= 0) deathReason = 'predator';
@@ -4194,6 +5205,12 @@
               activeRaccoon = null;
               raccoonSpawnTimer = (14.0 + Math.random() * 9.0) * rep.spawnIntervalMult;
             }
+          }
+
+          // Anti-starvation fairness: if stamina is low and no prey is on screen, guarantee a hunting chance soon
+          if (!nestSequence.active && hp < 36 && !activePrey && activeSkyPrey.length === 0) {
+            if (preySpawnTimer > 1.25) preySpawnTimer = 1.25;
+            if (skyPreySpawnTimer > 1.35) skyPreySpawnTimer = 1.35;
           }
 
           // Ground prey
@@ -4219,7 +5236,14 @@
             if (allowHazards && dxFromBeak >= -16 && dxFromBeak <= 50 && dyFromBeak < 44) {
               hp = Math.min(MAX_HP, hp + pSpec.heal);
               catchesCount++;
+              huntStreak++;
               preyBreakdown[pSpec.name] = (preyBreakdown[pSpec.name] || 0) + 1;
+              if (huntStreak > 0 && huntStreak % 3 === 0) {
+                hp = Math.min(MAX_HP, hp + 6);
+                playBonusChime(true);
+                spawnBurst(owl.x, owl.y, '#facc15', 20);
+                addCallout(owl.x, owl.y - 46, `${huntStreak}x Hunt Streak! +6`, '#fde047');
+              }
               updateHUD(true);
               playSquishCatchSound(false);
               spawnBurst(activePrey.x, preyCenterY, '#dc2626', 18);
@@ -4311,7 +5335,14 @@
               if (allowHazards && dxFromBeak >= -24 && dxFromBeak <= 54 && dyFromBeak < 46) {
                 hp = Math.min(MAX_HP, hp + sSpec.heal);
                 catchesCount++;
+                huntStreak++;
                 preyBreakdown[sSpec.name] = (preyBreakdown[sSpec.name] || 0) + 1;
+                if (huntStreak > 0 && huntStreak % 3 === 0) {
+                  hp = Math.min(MAX_HP, hp + 6);
+                  playBonusChime(true);
+                  spawnBurst(owl.x, owl.y, '#facc15', 20);
+                  addCallout(owl.x, owl.y - 46, `${huntStreak}x Hunt Streak! +6`, '#fde047');
+                }
                 updateHUD(true);
                 playSquishCatchSound(sSpec.isInsect);
                 spawnBurst(sp.x, sp.y, sSpec.burstColor, sSpec.isInsect ? 12 : 16);
@@ -4364,6 +5395,7 @@
                 if (rectsOverlap(owlBox, strikeBox)) {
                   activePredator.hasStruck = true;
                   hitsTaken++;
+                  huntStreak = 0;
                   hitBreakdown[prSpec.name] = (hitBreakdown[prSpec.name] || 0) + 1;
                   activePredator.frameIdx = 4;
                   if (prSpec.lethal) {
@@ -4400,7 +5432,7 @@
                 heightAboveGround <= prSpec.reachHeight
               ) {
                 activePredator.state = 'windup';
-                activePredator.stateTimer = rep.extra === 0 ? 0.16 : Math.max(0.08, 0.12 - rep.extra * 0.008);
+                activePredator.stateTimer = rep.predatorWindup;
                 activePredator.frameIdx = 3;
                 const maxAllowedLift = Math.max(40, (groundLineY - CANOPY_BAR_HEIGHT) * 0.56 - prH);
                 activePredator.targetLungeHeight = Math.min(prSpec.lungeLift, maxAllowedLift);
@@ -4442,6 +5474,7 @@
                 if (rectsOverlap(owlBox, strikeBox)) {
                   activePredator.hasStruck = true;
                   hitsTaken++;
+                  huntStreak = 0;
                   hitBreakdown[prSpec.name] = (hitBreakdown[prSpec.name] || 0) + 1;
                   if (prSpec.lethal) {
                     hp = 0;
@@ -4468,6 +5501,7 @@
                   activePredator.nearMissAwarded = true;
                   hp = Math.min(MAX_HP, hp + 4);
                   updateHUD(true);
+                  playBonusChime(false);
                   addCallout(owlBodyCenterX, owlBodyCenterY - 34, 'Close Dodge +4', '#bbf7d0');
                 }
               }
@@ -4494,7 +5528,7 @@
 
           // Crows
           const dawnNow = getDawnProgress();
-          const crowDawnThreshold = Math.max(0.18, 0.26 - rep.extra * 0.02);
+          const crowDawnThreshold = rep.crowDawnThreshold;
           if (dawnNow >= crowDawnThreshold) {
             crowSpawnTimer -= dt;
             if (crowSpawnTimer <= 0 && activeCrows.length < rep.maxCrows) {
@@ -4599,6 +5633,7 @@
               ) {
                 crow.hasStruck = true;
                 hitsTaken++;
+                  huntStreak = 0;
                 hitBreakdown['Crow'] = (hitBreakdown['Crow'] || 0) + 1;
                 hp = Math.max(0, hp - crow.damage);
                 if (hp <= 0) deathReason = 'predator';
@@ -4619,7 +5654,7 @@
           }
 
           // Hawks (enter a bit later on Flight 1 so players learn the ropes first)
-          const hawkDawnThreshold = rep.extra === 0 ? 0.46 : Math.max(0.26, 0.36 - rep.extra * 0.03);
+          const hawkDawnThreshold = rep.hawkDawnThreshold;
           if (dawnNow >= hawkDawnThreshold) {
             hawkSpawnTimer -= dt;
             if (hawkSpawnTimer <= 0 && activeHawks.length < rep.maxHawks) {
@@ -4753,6 +5788,7 @@
               ) {
                 hawk.hasStruck = true;
                 hitsTaken++;
+                  huntStreak = 0;
                 hitBreakdown['Hawk'] = (hitBreakdown['Hawk'] || 0) + 1;
                 hp = Math.max(0, hp - hawk.damage);
                 if (hp <= 0) deathReason = 'hawk';
@@ -4773,7 +5809,8 @@
                 hawk.nearMissAwarded = true;
                 hp = Math.min(MAX_HP, hp + 4);
                 updateHUD(true);
-                addCallout(owlBodyCenterX, owlBodyCenterY - 34, 'Close Dodge +4', '#bbf7d0');
+                playBonusChime(false);
+                  addCallout(owlBodyCenterX, owlBodyCenterY - 34, 'Close Dodge +4', '#bbf7d0');
               }
 
               if (hawk.x < -190) {
@@ -5206,11 +6243,12 @@
         syncPauseButtonVisibility();
         updateHUD(false);
         updateNestProgressUI();
+        syncMusicPlayback();
         requestAnimationFrame(loop);
 
         const splashStartTs = performance.now ? performance.now() : Date.now();
         await loadRepoFilenameMap();
-        const TOTAL_BOOT_ASSETS = 32;
+        const TOTAL_BOOT_ASSETS = 35;
         let loadedBootAssets = 0;
         const trackAsset = (promise) => promise.then((res) => {
           loadedBootAssets++;
@@ -5224,12 +6262,18 @@
 
         const [
           iconLoaded,
+          menuLandingLoaded,
+          timberBtnLoaded,
+          timberBtnSmLoaded,
           bgImg6, bgImg5, bgImg4, bgImg3, bgImg2, bgImg1,
           owlImg, crowImg, hawkImg, hawkDownImg, hawkUpImg,
           preyImg, skyPreyImg, fisherImg, bobcatImg, foxImg, deerImg, deerGrazeImg, bearImg, raccoonImg, raccoonSwipeImg, nestPart1, nestPart2,
           blueJayImg, hermitThrushImg, tuftedTitmouseImg, woodcockImg, juncoImg, cardinalImg, towheeImg, cedarWaxwingImg
         ] = await Promise.all([
           trackAsset(loadImageMultiPath(['Owl-icon-big.jpg', 'Owl-icon.png', 'Owl-icon.jpg', 'owl-icon-big.jpg', 'owl-icon.png'])),
+          trackAsset(loadImageMultiPath(['menu-landing.jpg', 'menu-landing.jpg.jpg', 'menu-landing.png', 'menu-landing.png.png'])),
+          trackAsset(loadImageMultiPath(['timber-btn.jpg', 'timber-btn.jpg.jpg', 'timber-btn.png', 'timber-btn.png.png'])),
+          trackAsset(loadImageMultiPath(['timber-btn-sm.jpg', 'timber-btn-sm.jpg.jpg', 'timber-btn-sm.png', 'timber-btn-sm.png.png'])),
           trackAsset(loadImageMultiPath(['bg-6.jpg', 'bg-6.png', 'bg-catskills-6.jpg', 'bg-catskills-6.png'])),
           trackAsset(loadImageMultiPath(['bg-5.jpg', 'bg-5.png', 'bg-catskills-5.jpg', 'bg-catskills-5.png'])),
           trackAsset(loadImageMultiPath(['bg-4.jpg', 'bg-4.png', 'bg-catskills-4.jpg', 'bg-catskills-4.png'])),
@@ -5263,9 +6307,70 @@
           trackAsset(loadImageMultiPath(['cedar-waxwing.jpg', 'cedar-waxwing.png']))
         ]);
 
-        if (iconLoaded) {
+        if (menuLandingLoaded) {
+          document.documentElement.style.setProperty('--menu-landing-url', `url("${menuLandingLoaded.src}")`);
+          if (menuOverlay) menuOverlay.classList.add('has-landing-bg');
+          cardIconWrap.style.display = 'none';
+        } else if (iconLoaded) {
           cardIconImg.src = iconLoaded.src;
           cardIconWrap.style.display = 'block';
+        }
+
+        const buildCompactTimberUrl = (img, maxDim) => {
+          const nw = img.naturalWidth || img.width;
+          const nh = img.naturalHeight || img.height;
+          const scale = Math.min(1, maxDim / Math.max(nw, nh));
+          const sw = Math.max(1, Math.round(nw * scale));
+          const sh = Math.max(1, Math.round(nh * scale));
+          const scaled = document.createElement('canvas');
+          scaled.width = sw;
+          scaled.height = sh;
+          const sctx = scaled.getContext('2d');
+          sctx.imageSmoothingEnabled = true;
+          sctx.imageSmoothingQuality = 'high';
+          sctx.drawImage(img, 0, 0, sw, sh);
+          const clean = removeOuterBackground(scaled, 'green');
+          const trimmed = trimCanvas(clean, 0, 0, clean.width, clean.height, 2);
+
+          // Warm dark-walnut wood stain shader (deepens wood tone without graying it or affecting yellow text)
+          const tctx = trimmed.getContext('2d');
+          const imgData = tctx.getImageData(0, 0, trimmed.width, trimmed.height);
+          const d = imgData.data;
+          for (let i = 0; i < d.length; i += 4) {
+            if (d[i + 3] === 0) continue;
+            // Rich warm chestnut/walnut curve: keeps reds/ambers stronger than blues so it never turns muddy/gray
+            d[i]     = Math.min(255, Math.round(Math.pow(d[i] / 255, 1.24) * 255 * 0.80));
+            d[i + 1] = Math.min(255, Math.round(Math.pow(d[i + 1] / 255, 1.32) * 255 * 0.72));
+            d[i + 2] = Math.min(255, Math.round(Math.pow(d[i + 2] / 255, 1.44) * 255 * 0.62));
+          }
+          tctx.putImageData(imgData, 0, 0);
+
+          // Subtle top-to-bottom warm wood bevel shading
+          tctx.save();
+          tctx.globalCompositeOperation = 'source-atop';
+          const shadeGrad = tctx.createLinearGradient(0, 0, 0, trimmed.height);
+          shadeGrad.addColorStop(0, 'rgba(62, 30, 8, 0.08)');
+          shadeGrad.addColorStop(0.55, 'rgba(52, 24, 6, 0.14)');
+          shadeGrad.addColorStop(1, 'rgba(34, 15, 4, 0.30)');
+          tctx.fillStyle = shadeGrad;
+          tctx.fillRect(0, 0, trimmed.width, trimmed.height);
+          tctx.restore();
+
+          return trimmed.toDataURL('image/png');
+        };
+
+        if (timberBtnLoaded) {
+          const timberUrl = buildCompactTimberUrl(timberBtnLoaded, 680);
+          document.documentElement.style.setProperty('--timber-btn-url', `url("${timberUrl}")`);
+          document.body.classList.add('has-timber-btn');
+        }
+
+        if (timberBtnSmLoaded) {
+          const timberSmUrl = buildCompactTimberUrl(timberBtnSmLoaded, 220);
+          document.documentElement.style.setProperty('--timber-btn-sm-url', `url("${timberSmUrl}")`);
+          document.body.classList.add('has-timber-sm');
+          if (pauseBtn) pauseBtn.classList.add('has-timber-sm');
+          if (musicBtn) musicBtn.classList.add('has-timber-sm');
         }
 
         const loadedBgs = [bgImg6, bgImg5, bgImg4, bgImg3, bgImg2, bgImg1].filter(Boolean);
@@ -5500,6 +6605,9 @@
             setTimeout(() => {
               if (bootSplash && bootSplash.parentNode) bootSplash.remove();
             }, 480);
+          }
+          if (gameState === 'menu') {
+            syncMusicPlayback();
           }
         }, remainingSplash);
       }
