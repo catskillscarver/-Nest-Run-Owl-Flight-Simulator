@@ -2825,8 +2825,13 @@
         keys[e.code] = false;
       });
 
+      // Relative swipe + hold + release fling controller for smooth one-handed play
       let touchActive = false;
       let touchDy = 0;
+      let lastTouchWorldY = null;
+      let lastTouchTs = 0;
+      let touchFlickVelY = 0;
+      let flingVy = 0;
 
       function clientYToWorldY(clientY) {
         const rect = canvas.getBoundingClientRect();
@@ -2841,24 +2846,52 @@
         return Math.max(minY, Math.min(maxY, val));
       }
 
-      let touchTargetY = null;
-
       canvas.addEventListener('touchstart', (e) => {
-        if (gameState !== 'playing') return;
+        if (gameState !== 'playing' || !e.touches || !e.touches[0]) return;
         touchActive = true;
-        touchTargetY = clampOwlY(clientYToWorldY(e.touches[0].clientY));
+        flingVy = 0;
+        touchFlickVelY = 0;
+        lastTouchWorldY = clientYToWorldY(e.touches[0].clientY);
+        lastTouchTs = performance.now ? performance.now() : Date.now();
+        touchDy = 0;
       }, { passive: true });
 
       canvas.addEventListener('touchmove', (e) => {
-        if (!touchActive || gameState !== 'playing') return;
-        touchTargetY = clampOwlY(clientYToWorldY(e.touches[0].clientY));
+        if (!touchActive || gameState !== 'playing' || !e.touches || !e.touches[0]) return;
+        const now = performance.now ? performance.now() : Date.now();
+        const wy = clientYToWorldY(e.touches[0].clientY);
+        if (lastTouchWorldY !== null) {
+          const deltaY = wy - lastTouchWorldY;
+          const dtSec = Math.max(0.004, (now - lastTouchTs) / 1000);
+          // Move relative to where the thumb started/last moved so placing the thumb down never teleports the owl
+          const followMove = deltaY * 1.18;
+          owl.y = clampOwlY(owl.y + followMove);
+          const instVelY = Math.max(-1350, Math.min(1350, (deltaY / dtSec) * 1.12));
+          touchFlickVelY = touchFlickVelY * 0.45 + instVelY * 0.55;
+          owl.vy = instVelY;
+          touchDy = Math.max(-1, Math.min(1, instVelY / 420));
+        }
+        lastTouchWorldY = wy;
+        lastTouchTs = now;
       }, { passive: true });
 
-      canvas.addEventListener('touchend', () => {
+      function endTouchGesture() {
+        if (!touchActive) return;
         touchActive = false;
-        touchTargetY = null;
+        const now = performance.now ? performance.now() : Date.now();
+        const ageSec = (now - lastTouchTs) / 1000;
+        if (ageSec <= 0.14 && Math.abs(touchFlickVelY) > 140) {
+          flingVy = Math.max(-980, Math.min(980, touchFlickVelY * 0.85));
+        } else {
+          flingVy = 0;
+        }
+        lastTouchWorldY = null;
+        touchFlickVelY = 0;
         touchDy = 0;
-      }, { passive: true });
+      }
+
+      canvas.addEventListener('touchend', endTouchGesture, { passive: true });
+      canvas.addEventListener('touchcancel', endTouchGesture, { passive: true });
 
       let prevPadStart = false;
       function readInputDy() {
@@ -3057,7 +3090,9 @@
         if (gameState !== 'playing') return;
         gameState = 'paused';
         touchActive = false;
-        touchTargetY = null;
+        lastTouchWorldY = null;
+        touchFlickVelY = 0;
+        flingVy = 0;
         touchDy = 0;
         bgMusic.pause();
         barredOwlAudio.pause();
@@ -3801,20 +3836,21 @@
         if (!nestSequence.active || nestSequence.phase === 'approach') {
           let dy = readInputDy();
           let directTouchMove = false;
-          if (touchActive && touchTargetY !== null) {
-            const diffY = touchTargetY - owl.y;
-            if (Math.abs(diffY) > 1.5) {
-              dy = Math.max(-1, Math.min(1, diffY / 28));
-              const followRate = Math.min(1, dt * 28);
-              owl.y += diffY * followRate;
-              owl.vy = (diffY * followRate) / Math.max(0.008, dt);
-              directTouchMove = true;
-            } else {
-              dy = 0;
-              owl.y = touchTargetY;
-              owl.vy = 0;
-              directTouchMove = true;
-            }
+
+          if (touchActive) {
+            // Holding thumb still holds/smoothly settles altitude without snapping to finger Y
+            directTouchMove = true;
+            owl.vy *= Math.max(0, 1 - dt * 14);
+            if (Math.abs(owl.vy) < 12) owl.vy = 0;
+            dy = Math.max(-1, Math.min(1, owl.vy / 420));
+          } else if (Math.abs(flingVy) > 8) {
+            // Smooth coast/fling after lifting thumb
+            directTouchMove = true;
+            owl.y += flingVy * dt;
+            owl.vy = flingVy;
+            dy = Math.max(-1, Math.min(1, flingVy / 450));
+            flingVy *= Math.max(0, 1 - dt * 5.2);
+            if (Math.abs(flingVy) < 12) flingVy = 0;
           }
           touchDy = dy;
           owl.targetDy = dy;
