@@ -3675,10 +3675,15 @@
         return { treeW, treeH, topY, treeX, drawX, hollowX, hollowY };
       }
 
+      function getPanOutScale() {
+        return Math.max(1.0, H / 720);
+      }
+
       function getFlyingOwlHeight() {
         const { treeH } = getNestTreeMetrics();
-        const nestOwlH = Math.max(106, Math.min(132, (treeH * 0.205) || H * 0.165));
-        const flightOwlH = Math.max(146, Math.min(176, H * 0.215));
+        const pan = getPanOutScale();
+        const nestOwlH = Math.max(106 * pan, Math.min(132 * pan, (treeH * 0.205) || H * 0.165));
+        const flightOwlH = Math.max(146 * pan, Math.min(178 * pan, H * 0.22));
         if (nestSequence.active && nestSequence.phase === 'glide_in') {
           return flightOwlH + (nestOwlH - flightOwlH) * nestSequence.glideT;
         }
@@ -4121,7 +4126,7 @@
                 (activeRaccoon.frameIdx === 2 || activeRaccoon.frameIdx === 3)
               ) {
                 const racFrame = assets.raccoonSwipeFrames[activeRaccoon.frameIdx] || assets.raccoonSwipeFrames[0];
-                const racH = Math.max(92, H * 0.135) * (assets.raccoonSwipeHeightRatio || 1.28);
+                const racH = Math.max(92 * getPanOutScale(), H * 0.135) * (assets.raccoonSwipeHeightRatio || 1.28);
                 const racW = racFrame ? racH * (racFrame.width / racFrame.height) : racH * 1.15;
                 const racLeft = activeRaccoon.x - racW * 0.5;
                 const racTop = groundLineY - racH + 6;
@@ -4529,7 +4534,7 @@
                 }
               }
 
-              const crowH = Math.max(crow.minH, H * crow.heightScale);
+              const crowH = Math.max(crow.minH * getPanOutScale(), H * crow.heightScale);
               const crowSheet = (crow.state === 'dive' || crow.state === 'recover') && hasAttackSheet
                 ? assets.crowAttackFrames
                 : assets.crowFrames;
@@ -4670,7 +4675,7 @@
                 }
               }
 
-              const hawkH = Math.max(hawk.minH, H * hawk.heightScale);
+              const hawkH = Math.max(hawk.minH * getPanOutScale(), H * hawk.heightScale);
               let hawkSheet = assets.hawkFrames;
               if (hawk.state === 'attack_down' && hasDownSheet) hawkSheet = assets.hawkAttackDownFrames;
               else if (hawk.state === 'attack_up' && hasUpSheet) hawkSheet = assets.hawkAttackUpFrames;
@@ -4908,7 +4913,8 @@
         const frame = frames[frameId] || frames[0];
         if (!frame) return;
 
-        const baseWalkH = Math.max(195, H * 0.30);
+        const pan = getPanOutScale();
+        const baseWalkH = Math.max(195 * pan, H * 0.30);
         const targetH = isGrazing ? baseWalkH * (assets.deerGrazeHeightRatio || 0.85) : baseWalkH;
         const targetW = targetH * (frame.width / frame.height);
         const drawX = activeDeer.x - targetW * 0.5;
@@ -4922,7 +4928,7 @@
         const frame = assets.bearFrames[frameId] || assets.bearFrames[0];
         if (!frame) return;
 
-        const targetH = Math.max(175, H * 0.265);
+        const targetH = Math.max(175 * getPanOutScale(), H * 0.265);
         const targetW = targetH * (frame.width / frame.height);
         const drawX = activeBear.x - targetW * 0.5;
         const drawY = groundLineY - targetH + 7;
@@ -4940,7 +4946,8 @@
         const frame = frames[frameId] || frames[0];
         if (!frame) return;
 
-        const baseWalkH = Math.max(92, H * 0.135);
+        const pan = getPanOutScale();
+        const baseWalkH = Math.max(92 * pan, H * 0.135);
         const targetH = isSwiping ? baseWalkH * (assets.raccoonSwipeHeightRatio || 1.28) : baseWalkH;
         const targetW = targetH * (frame.width / frame.height);
         const drawX = activeRaccoon.x - targetW * 0.5;
@@ -4954,7 +4961,7 @@
         const frame = row && row[activePrey.frameIdx];
         if (!frame) return;
 
-        const targetH = Math.max(activePrey.spec.minH || 40, H * activePrey.spec.heightScale);
+        const targetH = Math.max((activePrey.spec.minH || 40) * getPanOutScale(), H * activePrey.spec.heightScale);
         const targetW = targetH * (frame.width / frame.height);
         const drawX = activePrey.x - targetW * 0.5;
         const sinkOffset = activePrey.spec.name === 'Snake' ? 14 : 4;
@@ -4971,7 +4978,7 @@
           const frame = row[sp.frameIdx] || row[0];
           if (!frame) continue;
 
-          const targetH = Math.max(sp.spec.minH || 38, H * sp.spec.heightScale);
+          const targetH = Math.max((sp.spec.minH || 38) * getPanOutScale(), H * sp.spec.heightScale);
           const targetW = targetH * (frame.width / frame.height);
           const glidePitch = sp.gliding ? -0.10 : 0.04;
           const tilt = (sp.spec.flightStyle ? glidePitch : 0) + Math.cos(sp.phase) * (sp.spec.isInsect ? 0.14 : 0.07);
@@ -5003,7 +5010,7 @@
         const frame = row && (row[pred.frameIdx] || row[0]);
         if (!frame || !frame._hasVisible) return null;
 
-        const h = Math.max(pred.spec.minH || 110, H * pred.spec.heightScale);
+        const h = Math.max((pred.spec.minH || 110) * getPanOutScale(), H * pred.spec.heightScale);
         const w = h * (frame.width / frame.height);
         const x = pred.x - w * 0.5;
         const y = groundLineY - h + 7 - pred.lungeOffsetY;
@@ -5027,7 +5034,7 @@
           if (!sheet || sheet.length === 0) continue;
           const frame = sheet[crow.frameIdx] || sheet[0];
           if (!frame) continue;
-          const targetH = Math.max(crow.minH, H * crow.heightScale);
+          const targetH = Math.max(crow.minH * getPanOutScale(), H * crow.heightScale);
           const targetW = targetH * (frame.width / frame.height);
           const drawX = crow.x - targetW * 0.5;
           const drawY = crow.y - targetH * 0.5;
@@ -5073,7 +5080,7 @@
           if (!sheet || sheet.length === 0) continue;
           const frame = sheet[hawk.frameIdx] || sheet[0];
           if (!frame) continue;
-          const targetH = Math.max(hawk.minH, H * hawk.heightScale);
+          const targetH = Math.max(hawk.minH * getPanOutScale(), H * hawk.heightScale);
           const targetW = targetH * (frame.width / frame.height);
           ctx.save();
           ctx.translate(hawk.x, hawk.y);
