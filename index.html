@@ -725,13 +725,235 @@
       transform: translateY(1px) scale(0.96);
     }
 
-    /* Select Flight / Continue Sub-panel */
+    /* Mario 64 Style Save Files & 10-Flight Star Grid */
+    .save-slots-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 14px;
+    }
+
+    .save-slot-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      min-height: 68px;
+      padding: 11px 16px;
+      border-radius: 13px;
+      border: 2px solid #3a2618;
+      background: linear-gradient(180deg, #8c5828 0%, #5c3419 100%);
+      color: #facc15;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 5px 12px rgba(24, 14, 7, 0.34), inset 0 1px 0 rgba(244, 196, 132, 0.34);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    body.has-timber-btn .save-slot-card {
+      border: none;
+      border-radius: 0;
+      background-color: transparent;
+      background-image: var(--timber-btn-url);
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      box-shadow: none;
+      filter: drop-shadow(0 5px 9px rgba(14, 9, 4, 0.62));
+      padding: 13px 20px;
+    }
+
+    .save-slot-card:hover {
+      filter: drop-shadow(0 6px 12px rgba(14, 9, 4, 0.74)) brightness(1.06);
+    }
+
+    .save-slot-card:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .save-slot-card.is-empty {
+      opacity: 0.92;
+    }
+
+    .save-slot-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .save-slot-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 58px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(20, 11, 5, 0.62);
+      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      color: #fde047;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-shadow: 0 1.5px 2px rgba(0, 0, 0, 0.9);
+      flex-shrink: 0;
+    }
+
+    .save-slot-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .save-slot-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #facc15;
+      -webkit-text-stroke: 1.05px #180f07;
+      paint-order: stroke fill;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.88);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .save-slot-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fef3c7;
+      text-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.92);
+      margin-top: 2px;
+    }
+
+    .save-slot-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .save-slot-stars {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fde047;
+      text-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.95);
+      white-space: nowrap;
+    }
+
+    .save-erase-btn {
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(252, 165, 165, 0.65);
+      background: rgba(127, 29, 29, 0.78);
+      color: #fecaca;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .save-erase-btn:hover {
+      background: rgba(153, 27, 27, 0.95);
+      color: #ffffff;
+    }
+
+    /* 3-Character Arcade Initial Picker on Timber Log */
+    .initial-picker-box {
+      background: rgba(255, 250, 240, 0.65);
+      border: 1.5px solid rgba(107, 78, 53, 0.35);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .initial-picker-hint {
+      font-size: 12.5px;
+      color: #5c4330;
+      margin-bottom: 10px;
+    }
+
+    .initial-log-plate {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 2px solid #3a2618;
+      background: linear-gradient(180deg, #8c5828 0%, #5c3419 100%);
+      margin: 0 auto;
+    }
+
+    body.has-timber-btn .initial-log-plate {
+      border: none;
+      border-radius: 0;
+      background-color: transparent;
+      background-image: var(--timber-btn-url);
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      filter: drop-shadow(0 5px 10px rgba(14, 9, 4, 0.62));
+      padding: 14px 28px;
+    }
+
+    .initial-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .initial-step-btn {
+      appearance: none;
+      width: 34px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1.5px solid rgba(250, 204, 21, 0.6);
+      background: rgba(20, 11, 5, 0.68);
+      color: #fde047;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .initial-step-btn:active {
+      transform: scale(0.93);
+    }
+
+    .initial-char-box {
+      width: 42px;
+      height: 46px;
+      border-radius: 9px;
+      background: rgba(18, 10, 4, 0.72);
+      border: 2px solid #facc15;
+      color: #facc15;
+      font-size: 26px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-text-stroke: 1.1px #180f07;
+      paint-order: stroke fill;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Flight Select & Star Grid */
     .flight-unlock-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      margin: 0 auto 12px auto;
+      margin: 0 auto 10px auto;
       padding: 5px 13px;
       border-radius: 999px;
       background: rgba(96, 108, 56, 0.14);
@@ -742,10 +964,100 @@
       letter-spacing: 0.03em;
     }
 
+    .flight-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+      max-height: 44vh;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .flight-tile {
+      appearance: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 60px;
+      padding: 7px 10px;
+      border-radius: 11px;
+      border: 2px solid #3a2618;
+      background: linear-gradient(180deg, #8c5828 0%, #5c3419 100%);
+      color: #facc15;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    body.has-timber-btn .flight-tile {
+      border: none;
+      border-radius: 0;
+      background-color: transparent;
+      background-image: var(--timber-btn-url);
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      filter: drop-shadow(0 3px 6px rgba(14, 9, 4, 0.56));
+    }
+
+    .flight-tile:hover:not(:disabled) {
+      filter: drop-shadow(0 5px 9px rgba(14, 9, 4, 0.72)) brightness(1.07);
+    }
+
+    .flight-tile:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .flight-tile.is-locked {
+      opacity: 0.48;
+      cursor: not-allowed;
+      filter: grayscale(0.45) drop-shadow(0 2px 4px rgba(14, 9, 4, 0.4));
+    }
+
+    .flight-tile.is-current {
+      outline: 2.5px solid #fde047;
+      outline-offset: -3px;
+    }
+
+    .flight-tile-top {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #facc15;
+      -webkit-text-stroke: 1px #180f07;
+      paint-order: stroke fill;
+      text-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.9);
+    }
+
+    .flight-tile-name {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fef3c7;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .flight-tile-stars {
+      font-size: 13px;
+      letter-spacing: 2px;
+      line-height: 1.1;
+      color: #fde047;
+      text-shadow: 0 1.5px 2px rgba(0, 0, 0, 0.95);
+    }
+
+    .flight-tile-stars .star-dim {
+      color: rgba(254, 243, 199, 0.34);
+    }
+
     .play-panel-stack {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       margin-top: 4px;
     }
 
@@ -1539,27 +1851,55 @@
         </div>
       </div>
 
-      <!-- Continue / Start Over Sub-panel -->
-      <div id="menuPlayView" class="menu-panel hidden" style="text-align: center;">
+      <!-- Mario 64 Style 3 Save Files Sub-panel -->
+      <div id="menuSavesView" class="menu-panel hidden" style="text-align: center;">
         <div class="panel-header">
-          <h2>Select Flight</h2>
+          <h2>Select Save File</h2>
         </div>
-        <div class="flight-unlock-pill" id="playUnlockPill">Unlocked: Flight 1</div>
-        <div class="setting-row" style="text-align: left;">
-          <div class="setting-meta">
-            <div class="setting-label">Saved Spot</div>
-            <div class="setting-sub" id="playFlightTierDesc">Flight 1 • Midnight Patrol</div>
-          </div>
-          <div class="flight-stepper">
-            <button class="stepper-btn" id="playFlightPrevBtn" type="button" aria-label="Previous unlocked flight">−</button>
-            <span class="stepper-val" id="playFlightVal">1</span>
-            <button class="stepper-btn" id="playFlightNextBtn" type="button" aria-label="Next unlocked flight">+</button>
+        <div class="save-slots-stack" id="saveSlotsList"></div>
+        <button class="secondary-btn" id="savesBackBtn" type="button">Back</button>
+      </div>
+
+      <!-- 3-Character Arcade Initial Entry Sub-panel -->
+      <div id="menuNameView" class="menu-panel hidden" style="text-align: center;">
+        <div class="panel-header">
+          <h2 id="nameEntryHeading">New Save File A</h2>
+        </div>
+        <div class="initial-picker-box">
+          <div class="initial-picker-hint">Choose 3 letters or numbers for your Owl Tag</div>
+          <div class="initial-log-plate">
+            <div class="initial-col">
+              <button class="initial-step-btn" id="char0UpBtn" type="button" aria-label="Next character 1">▲</button>
+              <div class="initial-char-box" id="char0Box">O</div>
+              <button class="initial-step-btn" id="char0DownBtn" type="button" aria-label="Previous character 1">▼</button>
+            </div>
+            <div class="initial-col">
+              <button class="initial-step-btn" id="char1UpBtn" type="button" aria-label="Next character 2">▲</button>
+              <div class="initial-char-box" id="char1Box">W</div>
+              <button class="initial-step-btn" id="char1DownBtn" type="button" aria-label="Previous character 2">▼</button>
+            </div>
+            <div class="initial-col">
+              <button class="initial-step-btn" id="char2UpBtn" type="button" aria-label="Next character 3">▲</button>
+              <div class="initial-char-box" id="char2Box">L</div>
+              <button class="initial-step-btn" id="char2DownBtn" type="button" aria-label="Previous character 3">▼</button>
+            </div>
           </div>
         </div>
         <div class="play-panel-stack">
-          <button class="primary-btn" id="continueFlightBtn" type="button">Continue • Flight 1</button>
-          <button class="secondary-btn" id="startOverBtn" type="button">Start Over • Flight 1</button>
-          <button class="secondary-btn" id="playBackBtn" type="button">Back</button>
+          <button class="primary-btn" id="confirmNameBtn" type="button">Start Save File</button>
+          <button class="secondary-btn" id="nameBackBtn" type="button">Back</button>
+        </div>
+      </div>
+
+      <!-- Level Select & Star Tracker Sub-panel -->
+      <div id="menuPlayView" class="menu-panel hidden" style="text-align: center;">
+        <div class="panel-header">
+          <h2 id="playSelectHeading">Save A • Select Flight</h2>
+        </div>
+        <div class="flight-unlock-pill" id="playUnlockPill">Unlocked: 1/10 • 0/30 ★</div>
+        <div class="flight-grid" id="flightGrid"></div>
+        <div class="play-panel-stack">
+          <button class="secondary-btn" id="playBackBtn" type="button">Change Save File</button>
         </div>
       </div>
 
@@ -1742,14 +2082,26 @@
       const pauseMainMenuBtn = document.getElementById('pauseMainMenuBtn');
 
       const menuMainView = document.getElementById('menuMainView');
+      const menuSavesView = document.getElementById('menuSavesView');
+      const saveSlotsList = document.getElementById('saveSlotsList');
+      const savesBackBtn = document.getElementById('savesBackBtn');
+      const menuNameView = document.getElementById('menuNameView');
+      const nameEntryHeading = document.getElementById('nameEntryHeading');
+      const char0UpBtn = document.getElementById('char0UpBtn');
+      const char0DownBtn = document.getElementById('char0DownBtn');
+      const char0Box = document.getElementById('char0Box');
+      const char1UpBtn = document.getElementById('char1UpBtn');
+      const char1DownBtn = document.getElementById('char1DownBtn');
+      const char1Box = document.getElementById('char1Box');
+      const char2UpBtn = document.getElementById('char2UpBtn');
+      const char2DownBtn = document.getElementById('char2DownBtn');
+      const char2Box = document.getElementById('char2Box');
+      const confirmNameBtn = document.getElementById('confirmNameBtn');
+      const nameBackBtn = document.getElementById('nameBackBtn');
       const menuPlayView = document.getElementById('menuPlayView');
+      const playSelectHeading = document.getElementById('playSelectHeading');
       const playUnlockPill = document.getElementById('playUnlockPill');
-      const playFlightTierDesc = document.getElementById('playFlightTierDesc');
-      const playFlightPrevBtn = document.getElementById('playFlightPrevBtn');
-      const playFlightNextBtn = document.getElementById('playFlightNextBtn');
-      const playFlightVal = document.getElementById('playFlightVal');
-      const continueFlightBtn = document.getElementById('continueFlightBtn');
-      const startOverBtn = document.getElementById('startOverBtn');
+      const flightGrid = document.getElementById('flightGrid');
       const playBackBtn = document.getElementById('playBackBtn');
       const menuGuideView = document.getElementById('menuGuideView');
       const menuScoresView = document.getElementById('menuScoresView');
@@ -1821,12 +2173,61 @@
         { title: 'Apex Midnight',    desc: 'The ultimate Catskills gauntlet — conquer dawn to master the woods' }
       ];
 
+      const SAVE_SLOT_LABELS = ['A', 'B', 'C'];
+      const ARCADE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      let activeSlotIndex = 0;
+      let pendingNewSlotIndex = 0;
+      let nameCharIndices = [14, 22, 11]; // O-W-L
+      let eraseArmedSlot = -1;
+      let eraseArmedTimer = null;
+
+      function createEmptySaveSlot() {
+        return {
+          used: false,
+          name: 'OWL',
+          highestCleared: 0,
+          savedFlight: 1,
+          starsMap: {},
+          bestCatches: 0
+        };
+      }
+
+      let saveSlots = [createEmptySaveSlot(), createEmptySaveSlot(), createEmptySaveSlot()];
+
+      function persistAllSaveSlots() {
+        try {
+          localStorage.setItem('nestRun_saveSlots_v1', JSON.stringify(saveSlots));
+          localStorage.setItem('nestRun_activeSlot', String(activeSlotIndex));
+        } catch (_) {}
+      }
+
       let flightLevel = 1;
       let highestFlightCleared = 0;
       let savedFlightLevel = 1;
       let bestCatchesRecord = 0;
       let localScoreboard = [];
       let flightStarsMap = {};
+
+      function loadSlotIntoRuntime(idx) {
+        activeSlotIndex = Math.max(0, Math.min(2, idx));
+        const slot = saveSlots[activeSlotIndex];
+        highestFlightCleared = Math.min(MAX_CAMPAIGN_FLIGHT, Math.max(0, slot.highestCleared || 0));
+        flightStarsMap = (slot.starsMap && typeof slot.starsMap === 'object') ? { ...slot.starsMap } : {};
+        bestCatchesRecord = Math.max(0, slot.bestCatches || 0);
+        savedFlightLevel = clampUnlockedFlight(slot.savedFlight || getMaxUnlockedFlight());
+        flightLevel = savedFlightLevel;
+      }
+
+      function syncRuntimeToActiveSlot() {
+        const slot = saveSlots[activeSlotIndex];
+        if (!slot) return;
+        slot.used = true;
+        slot.highestCleared = highestFlightCleared;
+        slot.savedFlight = savedFlightLevel;
+        slot.starsMap = { ...flightStarsMap };
+        slot.bestCatches = bestCatchesRecord;
+        persistAllSaveSlots();
+      }
 
       function getMaxUnlockedFlight() {
         return Math.min(MAX_CAMPAIGN_FLIGHT, Math.max(1, highestFlightCleared + 1));
@@ -1840,19 +2241,17 @@
 
       function saveFlightSpot(level) {
         savedFlightLevel = clampUnlockedFlight(level);
-        try {
-          localStorage.setItem('nestRun_savedFlight', String(savedFlightLevel));
-        } catch (_) {}
+        syncRuntimeToActiveSlot();
       }
 
-      function getFlightStars(level) {
-        return Math.max(0, Math.min(3, parseInt(flightStarsMap[String(level)] || 0, 10) || 0));
+      function getFlightStars(level, mapOverride = flightStarsMap) {
+        return Math.max(0, Math.min(3, parseInt((mapOverride && mapOverride[String(level)]) || 0, 10) || 0));
       }
 
-      function getTotalCampaignStars() {
+      function getTotalCampaignStars(mapOverride = flightStarsMap) {
         let total = 0;
         for (let lv = 1; lv <= MAX_CAMPAIGN_FLIGHT; lv++) {
-          total += getFlightStars(lv);
+          total += getFlightStars(lv, mapOverride);
         }
         return total;
       }
@@ -1862,10 +2261,8 @@
         const prev = getFlightStars(level);
         if (stars > prev) {
           flightStarsMap[key] = Math.min(3, stars);
-          try {
-            localStorage.setItem('nestRun_flightStars', JSON.stringify(flightStarsMap));
-          } catch (_) {}
         }
+        syncRuntimeToActiveSlot();
       }
 
       function formatStarsText(stars) {
@@ -1874,30 +2271,55 @@
       }
 
       try {
-        const savedCleared = parseInt(
-          localStorage.getItem('nestRun_highestCleared') ||
-          localStorage.getItem('motherOwl_highestCleared') || '0',
-          10
-        );
-        const savedCatches = parseInt(
-          localStorage.getItem('nestRun_bestCatches') ||
-          localStorage.getItem('motherOwl_bestCatches') || '0',
-          10
-        );
-        if (!Number.isNaN(savedCleared) && savedCleared > 0) highestFlightCleared = Math.min(MAX_CAMPAIGN_FLIGHT, savedCleared);
-        if (!Number.isNaN(savedCatches) && savedCatches > 0) bestCatchesRecord = savedCatches;
-        const rawStars = localStorage.getItem('nestRun_flightStars');
-        if (rawStars) {
-          const parsedStars = JSON.parse(rawStars);
-          if (parsedStars && typeof parsedStars === 'object') flightStarsMap = parsedStars;
-        }
-        const rawSavedSpot = parseInt(localStorage.getItem('nestRun_savedFlight') || '', 10);
-        if (!Number.isNaN(rawSavedSpot) && rawSavedSpot >= 1) {
-          savedFlightLevel = clampUnlockedFlight(rawSavedSpot);
+        const rawSlots = localStorage.getItem('nestRun_saveSlots_v1');
+        if (rawSlots) {
+          const parsed = JSON.parse(rawSlots);
+          if (Array.isArray(parsed) && parsed.length === 3) {
+            saveSlots = parsed.map((s) => ({
+              used: Boolean(s && s.used),
+              name: String((s && s.name) || 'OWL').slice(0, 3).toUpperCase(),
+              highestCleared: Math.min(MAX_CAMPAIGN_FLIGHT, Math.max(0, parseInt((s && s.highestCleared) || 0, 10) || 0)),
+              savedFlight: Math.max(1, parseInt((s && s.savedFlight) || 1, 10) || 1),
+              starsMap: (s && s.starsMap && typeof s.starsMap === 'object') ? s.starsMap : {},
+              bestCatches: Math.max(0, parseInt((s && s.bestCatches) || 0, 10) || 0)
+            }));
+          }
         } else {
-          savedFlightLevel = getMaxUnlockedFlight();
+          // Migrate any existing single-profile progress into Save File A
+          const legacyCleared = parseInt(
+            localStorage.getItem('nestRun_highestCleared') ||
+            localStorage.getItem('motherOwl_highestCleared') || '0',
+            10
+          );
+          const legacyCatches = parseInt(
+            localStorage.getItem('nestRun_bestCatches') ||
+            localStorage.getItem('motherOwl_bestCatches') || '0',
+            10
+          );
+          let legacyStars = {};
+          const rawLegacyStars = localStorage.getItem('nestRun_flightStars');
+          if (rawLegacyStars) {
+            const p = JSON.parse(rawLegacyStars);
+            if (p && typeof p === 'object') legacyStars = p;
+          }
+          const legacySpot = parseInt(localStorage.getItem('nestRun_savedFlight') || '1', 10);
+          if ((!Number.isNaN(legacyCleared) && legacyCleared > 0) || Object.keys(legacyStars).length > 0 || (!Number.isNaN(legacyCatches) && legacyCatches > 0)) {
+            saveSlots[0] = {
+              used: true,
+              name: 'OWL',
+              highestCleared: Math.min(MAX_CAMPAIGN_FLIGHT, Math.max(0, legacyCleared || 0)),
+              savedFlight: Math.max(1, legacySpot || 1),
+              starsMap: legacyStars,
+              bestCatches: Math.max(0, legacyCatches || 0)
+            };
+          }
         }
-        flightLevel = savedFlightLevel;
+        const savedSlotIdx = parseInt(localStorage.getItem('nestRun_activeSlot') || '0', 10);
+        if (!Number.isNaN(savedSlotIdx) && savedSlotIdx >= 0 && savedSlotIdx <= 2) {
+          activeSlotIndex = savedSlotIdx;
+        }
+        loadSlotIntoRuntime(activeSlotIndex);
+
         const savedBoard = localStorage.getItem('nestRun_scoreboard');
         if (savedBoard) {
           const parsedBoard = JSON.parse(savedBoard);
@@ -1906,7 +2328,9 @@
       } catch (_) {}
 
       function recordScoreboardRun({ flight, catches, cleared, perfect, stamina, timeLeft }) {
+        const slotName = (saveSlots[activeSlotIndex] && saveSlots[activeSlotIndex].name) || 'OWL';
         const entry = {
+          name: slotName,
           flight: Math.max(1, flight || 1),
           catches: Math.max(0, catches || 0),
           cleared: Boolean(cleared),
@@ -1952,7 +2376,7 @@
               `<div class="score-row-left">` +
                 `<span class="score-rank">${idx + 1}</span>` +
                 `<div>` +
-                  `<div class="score-run-meta">Flight ${run.flight}</div>` +
+                  `<div class="score-run-meta">${run.name ? run.name + ' • ' : ''}Flight ${run.flight}</div>` +
                   `<div class="score-run-sub">${status}</div>` +
                 `</div>` +
               `</div>` +
@@ -2023,22 +2447,96 @@
         if (flightPrevBtn) flightPrevBtn.disabled = flightLevel <= 1;
         if (flightNextBtn) flightNextBtn.disabled = flightLevel >= maxUnlocked;
 
+        const activeSlot = saveSlots[activeSlotIndex] || createEmptySaveSlot();
         const totalStars = getTotalCampaignStars();
-        const curStars = getFlightStars(flightLevel);
+        if (playSelectHeading) {
+          playSelectHeading.textContent = `File ${SAVE_SLOT_LABELS[activeSlotIndex]} • ${activeSlot.name}`;
+        }
         if (playUnlockPill) {
           const masterTag = highestFlightCleared >= MAX_CAMPAIGN_FLIGHT ? ' • ★ Master' : '';
           playUnlockPill.textContent = `Unlocked: ${maxUnlocked}/${MAX_CAMPAIGN_FLIGHT} • ${totalStars}/${MAX_CAMPAIGN_FLIGHT * 3} ★${masterTag}`;
         }
-        if (playFlightVal) playFlightVal.textContent = String(flightLevel);
-        if (playFlightTierDesc) {
-          const starBadge = curStars > 0 ? ` ${formatStarsText(curStars)}` : '';
-          playFlightTierDesc.textContent = `Flight ${flightLevel} • ${tier.title}${starBadge}`;
+        renderSaveSlotsUI();
+        renderFlightGridUI();
+      }
+
+      function renderSaveSlotsUI() {
+        if (!saveSlotsList) return;
+        saveSlotsList.innerHTML = saveSlots.map((slot, idx) => {
+          const letter = SAVE_SLOT_LABELS[idx];
+          if (!slot.used) {
+            return (
+              `<div class="save-slot-card is-empty" data-slot="${idx}" role="button" tabindex="0">` +
+                `<div class="save-slot-left">` +
+                  `<span class="save-slot-tag">FILE ${letter}</span>` +
+                  `<div class="save-slot-info">` +
+                    `<div class="save-slot-title">NEW OWL</div>` +
+                    `<div class="save-slot-sub">Tap to enter 3-letter tag</div>` +
+                  `</div>` +
+                `</div>` +
+                `<div class="save-slot-right">` +
+                  `<span class="save-slot-stars">0 / 30 ★</span>` +
+                `</div>` +
+              `</div>`
+            );
+          }
+          const slotStars = getTotalCampaignStars(slot.starsMap);
+          const slotUnlocked = Math.min(MAX_CAMPAIGN_FLIGHT, Math.max(1, (slot.highestCleared || 0) + 1));
+          const isEraseArmed = (eraseArmedSlot === idx);
+          return (
+            `<div class="save-slot-card" data-slot="${idx}" role="button" tabindex="0">` +
+              `<div class="save-slot-left">` +
+                `<span class="save-slot-tag">${letter} • ${slot.name}</span>` +
+                `<div class="save-slot-info">` +
+                  `<div class="save-slot-title">Flight ${slotUnlocked} / ${MAX_CAMPAIGN_FLIGHT}</div>` +
+                  `<div class="save-slot-sub">Best Catches: ${slot.bestCatches || 0}</div>` +
+                `</div>` +
+              `</div>` +
+              `<div class="save-slot-right">` +
+                `<span class="save-slot-stars">${slotStars} / 30 ★</span>` +
+                `<button class="save-erase-btn" type="button" data-erase-slot="${idx}" title="Erase File ${letter}" aria-label="Erase File ${letter}">${isEraseArmed ? '!' : '✕'}</button>` +
+              `</div>` +
+            `</div>`
+          );
+        }).join('');
+      }
+
+      function renderFlightGridUI() {
+        if (!flightGrid) return;
+        const maxUnlocked = getMaxUnlockedFlight();
+        const tiles = [];
+        for (let lv = 1; lv <= MAX_CAMPAIGN_FLIGHT; lv++) {
+          const tier = getFlightTierInfo(lv);
+          const unlocked = lv <= maxUnlocked;
+          const stars = getFlightStars(lv);
+          const isCurrent = lv === savedFlightLevel;
+          const starsHtml = unlocked
+            ? (`★`.repeat(stars) + `<span class="star-dim">${'★'.repeat(3 - stars)}</span>`)
+            : '🔒 Locked';
+          tiles.push(
+            `<button class="flight-tile${unlocked ? '' : ' is-locked'}${isCurrent ? ' is-current' : ''}" type="button" data-flight-lv="${lv}" ${unlocked ? '' : 'disabled'}>` +
+              `<div class="flight-tile-top">Flight ${lv}</div>` +
+              `<div class="flight-tile-name">${tier.title}</div>` +
+              `<div class="flight-tile-stars">${starsHtml}</div>` +
+            `</button>`
+          );
         }
-        if (playFlightPrevBtn) playFlightPrevBtn.disabled = flightLevel <= 1;
-        if (playFlightNextBtn) playFlightNextBtn.disabled = flightLevel >= maxUnlocked;
-        if (continueFlightBtn) {
-          continueFlightBtn.textContent = `Continue • Flight ${flightLevel}`;
+        flightGrid.innerHTML = tiles.join('');
+      }
+
+      function renderInitialPickerUI() {
+        if (nameEntryHeading) {
+          nameEntryHeading.textContent = `Save File ${SAVE_SLOT_LABELS[pendingNewSlotIndex]}`;
         }
+        if (char0Box) char0Box.textContent = ARCADE_CHARS[nameCharIndices[0]];
+        if (char1Box) char1Box.textContent = ARCADE_CHARS[nameCharIndices[1]];
+        if (char2Box) char2Box.textContent = ARCADE_CHARS[nameCharIndices[2]];
+      }
+
+      function stepInitialChar(pos, delta) {
+        const len = ARCADE_CHARS.length;
+        nameCharIndices[pos] = (nameCharIndices[pos] + delta + len) % len;
+        renderInitialPickerUI();
       }
 
       let W = 1280;
@@ -3032,6 +3530,7 @@
         deerGrazeFrames: [],
         deerGrazeHeightRatio: 0.85,
         bearFrames: [],
+        bigfootFrames: [],
         raccoonFrames: [],
         raccoonSwipeFrames: [],
         raccoonSwipeHeightRatio: 1.28,
@@ -3592,7 +4091,9 @@
       const DEER_SEQ = [0, 1, 2, 3, 4, 5];
       let activeBear = null;
       let bearSpawnTimer = 30.0;
+      let bigfootSpawnedThisRun = false;
       const BEAR_SEQ = [0, 1, 2, 3, 4, 5];
+      const BIGFOOT_SEQ = [0, 1, 2, 3, 4, 5, 6];
       let activeRaccoon = null;
       let raccoonSpawnTimer = 9.0;
       const RACCOON_SEQ = [0, 1, 2, 3, 4, 5];
@@ -3864,6 +4365,8 @@
 
       function showMenuSubView(view) {
         if (menuMainView) menuMainView.style.display = view === 'main' ? 'flex' : 'none';
+        if (menuSavesView) menuSavesView.classList.toggle('hidden', view !== 'saves');
+        if (menuNameView) menuNameView.classList.toggle('hidden', view !== 'name');
         if (menuPlayView) menuPlayView.classList.toggle('hidden', view !== 'play');
         if (menuGuideView) menuGuideView.classList.toggle('hidden', view !== 'guide');
         if (menuScoresView) menuScoresView.classList.toggle('hidden', view !== 'scores');
@@ -4008,42 +4511,107 @@
         });
       }
 
-      if (playFlightPrevBtn) {
-        playFlightPrevBtn.addEventListener('click', () => {
-          if (flightLevel > 1) {
-            flightLevel--;
-            saveFlightSpot(flightLevel);
+      if (saveSlotsList) {
+        saveSlotsList.addEventListener('click', (e) => {
+          const eraseBtn = e.target.closest('[data-erase-slot]');
+          if (eraseBtn) {
+            e.stopPropagation();
+            const slotIdx = parseInt(eraseBtn.getAttribute('data-erase-slot'), 10);
+            if (eraseArmedSlot !== slotIdx) {
+              eraseArmedSlot = slotIdx;
+              renderSaveSlotsUI();
+              clearTimeout(eraseArmedTimer);
+              eraseArmedTimer = setTimeout(() => {
+                eraseArmedSlot = -1;
+                renderSaveSlotsUI();
+              }, 3000);
+            } else {
+              eraseArmedSlot = -1;
+              clearTimeout(eraseArmedTimer);
+              saveSlots[slotIdx] = createEmptySaveSlot();
+              if (activeSlotIndex === slotIdx) {
+                loadSlotIntoRuntime(slotIdx);
+              }
+              persistAllSaveSlots();
+              syncFlightUI();
+            }
+            return;
+          }
+          const card = e.target.closest('[data-slot]');
+          if (!card) return;
+          const slotIdx = parseInt(card.getAttribute('data-slot'), 10);
+          if (Number.isNaN(slotIdx)) return;
+          eraseArmedSlot = -1;
+          if (!saveSlots[slotIdx].used) {
+            pendingNewSlotIndex = slotIdx;
+            nameCharIndices = [14, 22, 11]; // Default O-W-L
+            renderInitialPickerUI();
+            showMenuSubView('name');
+          } else {
+            loadSlotIntoRuntime(slotIdx);
+            persistAllSaveSlots();
             syncFlightUI();
+            showMenuSubView('play');
           }
         });
       }
-      if (playFlightNextBtn) {
-        playFlightNextBtn.addEventListener('click', () => {
-          const maxUnlocked = getMaxUnlockedFlight();
-          if (flightLevel < maxUnlocked) {
-            flightLevel++;
-            saveFlightSpot(flightLevel);
-            syncFlightUI();
-          }
+
+      if (savesBackBtn) {
+        savesBackBtn.addEventListener('click', () => {
+          eraseArmedSlot = -1;
+          showMenuSubView('main');
         });
       }
-      if (continueFlightBtn) {
-        continueFlightBtn.addEventListener('click', () => {
-          flightLevel = clampUnlockedFlight(flightLevel);
+
+      if (char0UpBtn) char0UpBtn.addEventListener('click', () => stepInitialChar(0, 1));
+      if (char0DownBtn) char0DownBtn.addEventListener('click', () => stepInitialChar(0, -1));
+      if (char1UpBtn) char1UpBtn.addEventListener('click', () => stepInitialChar(1, 1));
+      if (char1DownBtn) char1DownBtn.addEventListener('click', () => stepInitialChar(1, -1));
+      if (char2UpBtn) char2UpBtn.addEventListener('click', () => stepInitialChar(2, 1));
+      if (char2DownBtn) char2DownBtn.addEventListener('click', () => stepInitialChar(2, -1));
+
+      if (confirmNameBtn) {
+        confirmNameBtn.addEventListener('click', () => {
+          const chosenName = nameCharIndices.map((i) => ARCADE_CHARS[i]).join('');
+          saveSlots[pendingNewSlotIndex] = {
+            used: true,
+            name: chosenName || 'OWL',
+            highestCleared: 0,
+            savedFlight: 1,
+            starsMap: {},
+            bestCatches: 0
+          };
+          loadSlotIntoRuntime(pendingNewSlotIndex);
+          persistAllSaveSlots();
+          syncFlightUI();
+          showMenuSubView('play');
+        });
+      }
+
+      if (nameBackBtn) {
+        nameBackBtn.addEventListener('click', () => {
+          renderSaveSlotsUI();
+          showMenuSubView('saves');
+        });
+      }
+
+      if (flightGrid) {
+        flightGrid.addEventListener('click', (e) => {
+          const tile = e.target.closest('[data-flight-lv]');
+          if (!tile || tile.disabled) return;
+          const chosenLv = parseInt(tile.getAttribute('data-flight-lv'), 10);
+          if (Number.isNaN(chosenLv)) return;
+          flightLevel = clampUnlockedFlight(chosenLv);
           saveFlightSpot(flightLevel);
           triggerStartRun();
         });
       }
-      if (startOverBtn) {
-        startOverBtn.addEventListener('click', () => {
-          flightLevel = 1;
-          saveFlightSpot(1);
-          syncFlightUI();
-          triggerStartRun();
-        });
-      }
+
       if (playBackBtn) {
-        playBackBtn.addEventListener('click', () => showMenuSubView('main'));
+        playBackBtn.addEventListener('click', () => {
+          renderSaveSlotsUI();
+          showMenuSubView('saves');
+        });
       }
 
       if (settingFullscreenBtn) {
@@ -4076,12 +4644,10 @@
           } else {
             resetArmed = false;
             clearTimeout(resetTimer);
-            highestFlightCleared = 0;
-            savedFlightLevel = 1;
-            bestCatchesRecord = 0;
+            saveSlots[activeSlotIndex] = createEmptySaveSlot();
+            loadSlotIntoRuntime(activeSlotIndex);
             localScoreboard = [];
-            flightStarsMap = {};
-            flightLevel = 1;
+            persistAllSaveSlots();
             try {
               localStorage.removeItem('nestRun_highestCleared');
               localStorage.removeItem('nestRun_savedFlight');
@@ -4133,7 +4699,7 @@
         catchesCount = 0;
         hitsTaken = 0;
         huntStreak = 0;
-        halfwayAnnounced = false;
+        halfwayAnnounced = elapsedTime >= NEST_ARRIVAL_TIME * 0.5;
         finalStretchAnnounced = false;
         preyBreakdown = {};
         hitBreakdown = {};
@@ -4158,7 +4724,10 @@
         activeDeer = null;
         deerSpawnTimer = 9.0 + Math.random() * 6.0;
         activeBear = null;
-        bearSpawnTimer = 24.0 + Math.random() * 24.0;
+        bigfootSpawnedThisRun = false;
+        bearSpawnTimer = flightLevel === 5
+          ? (54.0 + Math.random() * 5.0)
+          : (24.0 + Math.random() * 24.0);
         activeRaccoon = null;
         raccoonSpawnTimer = 7.0 + Math.random() * 6.0;
         activeCrows = [];
@@ -4208,10 +4777,10 @@
       }
 
       function handleMenuPlayAction() {
-        if (gameState === 'menu' && highestFlightCleared >= 1) {
-          flightLevel = clampUnlockedFlight(savedFlightLevel > 1 ? savedFlightLevel : getMaxUnlockedFlight());
-          syncFlightUI();
-          showMenuSubView('play');
+        if (gameState === 'menu') {
+          eraseArmedSlot = -1;
+          renderSaveSlotsUI();
+          showMenuSubView('saves');
           return;
         }
         triggerStartRun();
@@ -4491,23 +5060,36 @@
         };
       }
 
+      function getAmbientGiantFrames() {
+        if (flightLevel === 5) {
+          return (assets.bigfootFrames && assets.bigfootFrames.length > 0) ? assets.bigfootFrames : null;
+        }
+        return assets.bearFrames;
+      }
+
       function spawnBear() {
-        if (activeBear || nestSequence.active || !assets.bearFrames || assets.bearFrames.length === 0) return;
+        const isBigfoot = (flightLevel === 5);
+        const frames = getAmbientGiantFrames();
+        if (activeBear || nestSequence.active || !frames || frames.length === 0) return;
+        if (isBigfoot && bigfootSpawnedThisRun) return;
         const worldScroll = getCurrentWorldScrollSpeed();
-        if (!canCrossBeforeNest(worldScroll + 46, 460, 0.55)) return;
-        if ((activeDeer && activeDeer.x > W - 260) || (activePredator && activePredator.x > W - 180)) {
-          bearSpawnTimer = 2.0;
+        const effectiveSpeed = isBigfoot ? (worldScroll + 58) : (worldScroll + 46);
+        if (!canCrossBeforeNest(effectiveSpeed, isBigfoot ? 580 : 520, 0.45)) return;
+        if (!isBigfoot && ((activeDeer && activeDeer.x > W - 260) || (activePredator && activePredator.x > W - 180))) {
+          bearSpawnTimer = 1.2;
           return;
         }
-        // Keep sightings rarer than the deer
-        if (Math.random() > 0.60) {
+        // Keep bear sightings rarer than deer; on Flight 5 there is never a black bear—Bigfoot makes a single surprise stroll
+        if (!isBigfoot && Math.random() > 0.60) {
           bearSpawnTimer = 12.0 + Math.random() * 10.0;
           return;
         }
+        if (isBigfoot) bigfootSpawnedThisRun = true;
         activeBear = {
-          x: W + 220,
+          x: W + (isBigfoot ? 275 : 240),
           seqIdx: 0,
-          animTimer: 0
+          animTimer: 0,
+          isBigfoot
         };
       }
 
@@ -5102,22 +5684,31 @@
             }
           }
 
-          // Rare peaceful ambient Black Bear (nonchalant amble, harmless)
+          // Rare peaceful ambient Black Bear (Flights 1-4, 6-10) or Bigfoot (Flight 5 only — smooth 12-frame stride)
           if (!activeBear) {
             bearSpawnTimer -= dt;
             if (bearSpawnTimer <= 0) spawnBear();
-          } else if (assets.bearFrames && assets.bearFrames.length > 0) {
-            const bearStrollSpeed = 46;
-            activeBear.x -= (entityScrollSpeed + bearStrollSpeed) * dt;
-            activeBear.animTimer += dt;
-            const bearStepDur = 0.17;
-            if (activeBear.animTimer >= bearStepDur) {
-              activeBear.animTimer = 0;
-              activeBear.seqIdx = (activeBear.seqIdx + 1) % BEAR_SEQ.length;
-            }
-            if (activeBear.x < -280) {
-              activeBear = null;
-              bearSpawnTimer = 36.0 + Math.random() * 24.0;
+          } else {
+            const giantFrames = activeBear.isBigfoot ? assets.bigfootFrames : assets.bearFrames;
+            if (giantFrames && giantFrames.length > 0) {
+              const totalMoveSpeed = activeBear.isBigfoot
+                ? (entityScrollSpeed + 92)
+                : (entityScrollSpeed + 46);
+              activeBear.x -= totalMoveSpeed * dt;
+              activeBear.animTimer += dt;
+              const seqLen = activeBear.isBigfoot ? BIGFOOT_SEQ.length : BEAR_SEQ.length;
+              const bearStepDur = activeBear.isBigfoot ? 0.132 : 0.17;
+              if (activeBear.animTimer >= bearStepDur) {
+                activeBear.animTimer = 0;
+                activeBear.seqIdx = (activeBear.seqIdx + 1) % seqLen;
+              }
+              if (activeBear.x < (activeBear.isBigfoot ? -340 : -280)) {
+                const wasBigfoot = activeBear.isBigfoot;
+                activeBear = null;
+                bearSpawnTimer = wasBigfoot
+                  ? 99999
+                  : (36.0 + Math.random() * 24.0);
+              }
             }
           }
 
@@ -5996,12 +6587,18 @@
       }
 
       function drawBear() {
-        if (!activeBear || !assets.bearFrames || assets.bearFrames.length === 0) return;
-        const frameId = BEAR_SEQ[activeBear.seqIdx % BEAR_SEQ.length] % assets.bearFrames.length;
-        const frame = assets.bearFrames[frameId] || assets.bearFrames[0];
+        if (!activeBear) return;
+        const frames = activeBear.isBigfoot ? assets.bigfootFrames : assets.bearFrames;
+        if (!frames || frames.length === 0) return;
+        const frameId = activeBear.isBigfoot
+          ? (BIGFOOT_SEQ[activeBear.seqIdx % BIGFOOT_SEQ.length] % frames.length)
+          : (BEAR_SEQ[activeBear.seqIdx % BEAR_SEQ.length] % frames.length);
+        const frame = frames[frameId] || frames[0];
         if (!frame) return;
 
-        const targetH = Math.max(175 * getPanOutScale(), H * 0.265);
+        const targetH = activeBear.isBigfoot
+          ? Math.max(375 * getPanOutScale(), H * 0.56)
+          : Math.max(175 * getPanOutScale(), H * 0.265);
         const targetW = targetH * (frame.width / frame.height);
         const drawX = activeBear.x - targetW * 0.5;
         const drawY = groundLineY - targetH + 7;
@@ -6248,7 +6845,7 @@
 
         const splashStartTs = performance.now ? performance.now() : Date.now();
         await loadRepoFilenameMap();
-        const TOTAL_BOOT_ASSETS = 35;
+        const TOTAL_BOOT_ASSETS = 36;
         let loadedBootAssets = 0;
         const trackAsset = (promise) => promise.then((res) => {
           loadedBootAssets++;
@@ -6267,7 +6864,9 @@
           timberBtnSmLoaded,
           bgImg6, bgImg5, bgImg4, bgImg3, bgImg2, bgImg1,
           owlImg, crowImg, hawkImg, hawkDownImg, hawkUpImg,
-          preyImg, skyPreyImg, fisherImg, bobcatImg, foxImg, deerImg, deerGrazeImg, bearImg, raccoonImg, raccoonSwipeImg, nestPart1, nestPart2,
+          preyImg, skyPreyImg, fisherImg, bobcatImg, foxImg, deerImg, deerGrazeImg, bearImg,
+          bigfootSheetImg,
+          raccoonImg, raccoonSwipeImg, nestPart1, nestPart2,
           blueJayImg, hermitThrushImg, tuftedTitmouseImg, woodcockImg, juncoImg, cardinalImg, towheeImg, cedarWaxwingImg
         ] = await Promise.all([
           trackAsset(loadImageMultiPath(['Owl-icon-big.jpg', 'Owl-icon.png', 'Owl-icon.jpg', 'owl-icon-big.jpg', 'owl-icon.png'])),
@@ -6293,6 +6892,7 @@
           trackAsset(loadImageMultiPath(['Deer.jpg', 'deer.jpg', 'deer.png', 'mama-deer.jpg', 'deer-sheet.jpg'])),
           trackAsset(loadImageMultiPath(['deer-graze.jpg', 'deer-graze.png', 'deer-grazing.jpg', 'deer-grazing.png', 'mama-deer-graze.jpg', 'mama-deer-graze.png'])),
           trackAsset(loadImageMultiPath(['Bear.jpg', 'bear.jpg', 'bear.png', 'black-bear.jpg', 'bear-sheet.jpg'])),
+          trackAsset(loadImageMultiPath(['bigfoot.jpg', 'bigfoot.jpg.jpg', 'bigfoot.png', 'Bigfoot.jpg', 'Bigfoot.png'])),
           trackAsset(loadImageMultiPath(['raccoon.jpg', 'raccoon.png', 'raccoon-walk.jpg', 'raccoon-walk.png'])),
           trackAsset(loadImageMultiPath(['raccoon-swipe.jpg', 'raccoon-swipe.png', 'raccoon-attack.jpg', 'raccoon-attack.png'])),
           trackAsset(loadImageMultiPath(['nest-tree-sheet-1.jpg', 'nest-tree-sheet-1.png'])),
@@ -6581,6 +7181,53 @@
         }
         if (bearImg) {
           assets.bearFrames = buildAlignedDeerFrames(bearImg);
+        }
+        if (bigfootSheetImg) {
+          const cleanBigfoot = removeOuterBackground(bigfootSheetImg, 'green');
+          const rawBigfootRow = sliceByRowIslands(cleanBigfoot, 1, 8)[0] || [];
+          const validBigfoot = rawBigfootRow.filter((fr) => countVisiblePixels(fr) > 100);
+          if (validBigfoot.length > 0) {
+            const metrics = validBigfoot.map((f) => {
+              const fctx = f.getContext('2d');
+              const imgD = fctx.getImageData(0, 0, f.width, f.height);
+              const d = imgD.data;
+              for (let i = 0; i < d.length; i += 4) {
+                if (d[i + 3] > 0 && d[i + 3] < 95) {
+                  d[i + 3] = 0;
+                }
+              }
+              fctx.putImageData(imgD, 0, 0);
+
+              const coreStart = Math.max(0, Math.floor(f.height * 0.22));
+              const coreEnd = Math.max(coreStart + 1, Math.floor(f.height * 0.55));
+              let sumX = 0, cnt = 0;
+              for (let y = coreStart; y < coreEnd; y++) {
+                for (let x = 0; x < f.width; x++) {
+                  if (d[(y * f.width + x) * 4 + 3] > 90) {
+                    sumX += x;
+                    cnt++;
+                  }
+                }
+              }
+              const anchorX = cnt > 0 ? sumX / cnt : f.width * 0.5;
+              return { f, anchorX, leftSpan: anchorX, rightSpan: f.width - anchorX };
+            });
+            const maxLeft = Math.ceil(Math.max(...metrics.map((m) => m.leftSpan)));
+            const maxRight = Math.ceil(Math.max(...metrics.map((m) => m.rightSpan)));
+            const maxH = Math.max(...metrics.map((m) => m.f.height));
+            const outW = Math.max(1, maxLeft + maxRight + 4);
+            assets.bigfootFrames = metrics.map((m) => {
+              const out = document.createElement('canvas');
+              out.width = outW;
+              out.height = maxH;
+              const octx = out.getContext('2d');
+              const dx = Math.round(maxLeft - m.leftSpan + 2);
+              const dy = maxH - m.f.height;
+              octx.drawImage(m.f, dx, dy);
+              out._hasVisible = true;
+              return out;
+            });
+          }
         }
         if (raccoonImg) {
           assets.raccoonFrames = buildAlignedDeerFrames(raccoonImg);
