@@ -9,8 +9,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Nest Run" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="owl-icon.png" />
-  <link rel="apple-touch-icon" href="owl-icon.png" />
+  <link rel="icon" type="image/png" href="Owl-icon.png" />
+  <link rel="apple-touch-icon" href="Owl-icon.png" />
   <title>Nest Run: Owl Flight Simulator</title>
   <style>
     * {
@@ -1335,10 +1335,25 @@
       const ASSET_CACHE_BUST = Date.now();
       function loadImageMultiPath(filenames) {
         return new Promise((resolve) => {
-          const candidates = [];
+          const seen = new Set();
+          const rootNames = [];
+          const addVariant = (v) => {
+            if (v && !seen.has(v)) {
+              seen.add(v);
+              rootNames.push(v);
+            }
+          };
           for (const name of filenames) {
-            candidates.push(`${name}?v=${ASSET_CACHE_BUST}`);
-            candidates.push(`Assets/${name}?v=${ASSET_CACHE_BUST}`);
+            addVariant(name);
+            addVariant(name.charAt(0).toUpperCase() + name.slice(1));
+            addVariant(name.toLowerCase());
+          }
+          const candidates = [];
+          for (const v of rootNames) {
+            candidates.push(`${v}?v=${ASSET_CACHE_BUST}`);
+          }
+          for (const v of rootNames) {
+            candidates.push(`Assets/${v}?v=${ASSET_CACHE_BUST}`);
           }
           let idx = 0;
           const img = new Image();
@@ -5102,7 +5117,7 @@
           preyImg, skyPreyImg, fisherImg, bobcatImg, foxImg, deerImg, deerGrazeImg, bearImg, raccoonImg, raccoonSwipeImg, nestPart1, nestPart2,
           blueJayImg, hermitThrushImg, tuftedTitmouseImg, woodcockImg, juncoImg, cardinalImg, towheeImg, cedarWaxwingImg
         ] = await Promise.all([
-          trackAsset(loadImageMultiPath(['owl-icon-big.jpg', 'owl-icon-big.png', 'owl-icon.png', 'owl-icon.jpg'])),
+          trackAsset(loadImageMultiPath(['Owl-icon-big.jpg', 'Owl-icon.png', 'Owl-icon.jpg', 'owl-icon-big.jpg', 'owl-icon.png'])),
           trackAsset(loadImageMultiPath(['bg-6.jpg', 'bg-6.png', 'bg-catskills-6.jpg', 'bg-catskills-6.png'])),
           trackAsset(loadImageMultiPath(['bg-5.jpg', 'bg-5.png', 'bg-catskills-5.jpg', 'bg-catskills-5.png'])),
           trackAsset(loadImageMultiPath(['bg-4.jpg', 'bg-4.png', 'bg-catskills-4.jpg', 'bg-catskills-4.png'])),
@@ -5110,7 +5125,7 @@
           trackAsset(loadImageMultiPath(['bg-2.jpg', 'bg-2.png', 'bg-catskills-2.jpg', 'bg-catskills-2.png'])),
           trackAsset(loadImageMultiPath(['bg-1.jpg', 'bg-1.png', 'bg-catskills-1.jpg', 'bg-catskills-1.png', 'bg-catskills.jpg', 'bg-catskills.png'])),
           trackAsset(loadImageMultiPath(['owl-sheet.jpg', 'owl-sheet.png'])),
-          trackAsset(loadImageMultiPath(['crow-sheet.jpg', 'crow-sheet.png', 'crow.jpg', 'crow.png'])),
+          trackAsset(loadImageMultiPath(['Crow.jpg', 'crow.jpg', 'crow-sheet.jpg', 'crow-sheet.png', 'crow.png'])),
           trackAsset(loadImageMultiPath(['hawk-sheet.jpg', 'hawk-sheet.png'])),
           trackAsset(loadImageMultiPath(['hawk-attack-down.jpg', 'hawk-attack-down.png'])),
           trackAsset(loadImageMultiPath(['hawk-attack-up.jpg', 'hawk-attack-up.png'])),
@@ -5119,9 +5134,9 @@
           trackAsset(loadImageMultiPath(['fisher.jpg', 'fisher.png'])),
           trackAsset(loadImageMultiPath(['bobcat.jpg', 'bobcat.png'])),
           trackAsset(loadImageMultiPath(['red-fox.jpg', 'red-fox.png'])),
-          trackAsset(loadImageMultiPath(['deer.jpg', 'deer.png', 'mama-deer.jpg', 'mama-deer.png', 'mother-deer.jpg', 'mother-deer.png', 'deer-sheet.jpg', 'deer-sheet.png'])),
+          trackAsset(loadImageMultiPath(['Deer.jpg', 'deer.jpg', 'deer.png', 'mama-deer.jpg', 'deer-sheet.jpg'])),
           trackAsset(loadImageMultiPath(['deer-graze.jpg', 'deer-graze.png', 'deer-grazing.jpg', 'deer-grazing.png', 'mama-deer-graze.jpg', 'mama-deer-graze.png'])),
-          trackAsset(loadImageMultiPath(['bear.jpg', 'bear.png', 'black-bear.jpg', 'black-bear.png', 'bear-sheet.jpg', 'bear-sheet.png'])),
+          trackAsset(loadImageMultiPath(['Bear.jpg', 'bear.jpg', 'bear.png', 'black-bear.jpg', 'bear-sheet.jpg'])),
           trackAsset(loadImageMultiPath(['raccoon.jpg', 'raccoon.png', 'raccoon-walk.jpg', 'raccoon-walk.png'])),
           trackAsset(loadImageMultiPath(['raccoon-swipe.jpg', 'raccoon-swipe.png', 'raccoon-attack.jpg', 'raccoon-attack.png'])),
           trackAsset(loadImageMultiPath(['nest-tree-sheet-1.jpg', 'nest-tree-sheet-1.png'])),
