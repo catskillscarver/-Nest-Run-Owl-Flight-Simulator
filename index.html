@@ -1329,13 +1329,82 @@
       resize();
 
       const ASSET_CACHE_BUST = Date.now();
+      let repoFileMap = {};
+      function normalizeAssetKey(name) {
+        return String(name || '').replace(/[^a-zA-Z0-9._-]/g, '').toLowerCase();
+      }
+      async function loadRepoFilenameMap() {
+        try {
+          const cached = localStorage.getItem('nestRun_repoFileMap');
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (parsed && typeof parsed === 'object') repoFileMap = parsed;
+          }
+        } catch (_) {}
+
+        try {
+          let owner = 'catskillscarver';
+          let repo = '-Nest-Run-Owl-Flight-Simulator';
+          const host = window.location.hostname || '';
+          const parts = (window.location.pathname || '').split('/').filter(Boolean);
+          if (host.endsWith('.github.io')) {
+            owner = host.replace(/\.github\.io$/i, '') || owner;
+            if (parts.length > 0 && !parts[0].includes('.')) {
+              repo = parts[0];
+            }
+          }
+          const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const timer = controller ? setTimeout(() => controller.abort(), 2500) : null;
+          const res = await fetch(
+            `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/`,
+            controller ? { signal: controller.signal } : undefined
+          );
+          if (timer) clearTimeout(timer);
+          if (res && res.ok) {
+            const list = await res.json();
+            if (Array.isArray(list)) {
+              const freshMap = {};
+              for (const item of list) {
+                if (item && item.type === 'file' && item.name) {
+                  freshMap[normalizeAssetKey(item.name)] = item.name;
+                }
+              }
+              if (Object.keys(freshMap).length > 0) {
+                repoFileMap = freshMap;
+                try {
+                  localStorage.setItem('nestRun_repoFileMap', JSON.stringify(freshMap));
+                } catch (_) {}
+              }
+            }
+          }
+        } catch (_) {}
+      }
+
       function loadImageMultiPath(filenames) {
         return new Promise((resolve) => {
           const seen = new Set();
+          const candidates = [];
+          const pushCandidate = (url) => {
+            if (url && !seen.has(url)) {
+              seen.add(url);
+              candidates.push(url);
+            }
+          };
+
+          // 1. Exact filename discovered from the live GitHub repository (handles any hidden characters or casing)
+          for (const name of filenames) {
+            const exact = repoFileMap[normalizeAssetKey(name)];
+            if (exact) {
+              pushCandidate(`${encodeURIComponent(exact)}?v=${ASSET_CACHE_BUST}`);
+            }
+          }
+
+          // 2. Direct root variants (exact, Capitalized, lowercase)
+          const rootSeen = new Set();
           const rootNames = [];
           const addVariant = (v) => {
-            if (v && !seen.has(v)) {
-              seen.add(v);
+            if (v && !rootSeen.has(v)) {
+              rootSeen.add(v);
               rootNames.push(v);
             }
           };
@@ -1344,20 +1413,21 @@
             addVariant(name.charAt(0).toUpperCase() + name.slice(1));
             addVariant(name.toLowerCase());
           }
-          const candidates = [];
           for (const v of rootNames) {
-            candidates.push(`${encodeURIComponent(v)}?v=${ASSET_CACHE_BUST}`);
+            pushCandidate(`${encodeURIComponent(v)}?v=${ASSET_CACHE_BUST}`);
           }
-          // Fallback for filenames accidentally saved with a hidden leading space (e.g. non-breaking space)
-          const leadingSpaces = ['\u00A0', ' ', '\u200B', '\u202F', '\u2009'];
-          for (const sp of leadingSpaces) {
+
+          // 3. Offline fallback for filenames with hidden leading spaces or invisible Unicode marks
+          const leadingChars = ['\u00A0', ' ', '\u200B', '\u200E', '\u200F', '\uFEFF', '\u2060', '\u202F', '\u2009', '\u202A', '\u202C'];
+          for (const ch of leadingChars) {
             for (const v of rootNames) {
-              candidates.push(`${encodeURIComponent(sp + v)}?v=${ASSET_CACHE_BUST}`);
+              pushCandidate(`${encodeURIComponent(ch + v)}?v=${ASSET_CACHE_BUST}`);
             }
           }
           for (const v of rootNames) {
-            candidates.push(`Assets/${encodeURIComponent(v)}?v=${ASSET_CACHE_BUST}`);
+            pushCandidate(`Assets/${encodeURIComponent(v)}?v=${ASSET_CACHE_BUST}`);
           }
+
           let idx = 0;
           const img = new Image();
           const tryNext = () => {
@@ -5101,6 +5171,7 @@
         requestAnimationFrame(loop);
 
         const splashStartTs = performance.now ? performance.now() : Date.now();
+        await loadRepoFilenameMap();
         const TOTAL_BOOT_ASSETS = 32;
         let loadedBootAssets = 0;
         const trackAsset = (promise) => promise.then((res) => {
